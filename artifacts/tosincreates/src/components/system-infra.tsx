@@ -1,79 +1,48 @@
 import { motion } from 'framer-motion';
-import { useQuery } from '@tanstack/react-query';
-import { FaJs, FaReact, FaNodeJs } from 'react-icons/fa';
-import { SiTypescript, SiTailwindcss, SiPostgresql, SiExpress } from 'react-icons/si';
+import { FaJs, FaReact } from 'react-icons/fa';
+import { SiTypescript, SiTailwindcss } from 'react-icons/si';
 import { Cpu, Activity, Clock, ShieldCheck, Zap } from 'lucide-react';
 import { useWorldClocks } from '@/hooks/use-world-clocks';
+import { HudTag } from '@/components/hud-frame';
+import { projects } from '@/data/projects';
 
-interface InfraMetrics {
-  status: string;
-  uptime: number;
-  latencies: {
-    YYZ: number;
-    LDN: number;
-    TKY: number;
-  };
-  services: Array<{
-    name: string;
-    status: string;
-    ping: string;
-  }>;
-  cpuLoad: number;
-  memoryUsage: number;
-}
+// Every number here is counted from the site itself, so it can be checked.
+const SECTION_COUNT = 6;
+const PAGE_COUNT = 1;
 
-const FALLBACK_INFRA: InfraMetrics = {
-  status: "OPERATIONAL",
-  uptime: 99.99,
-  latencies: { YYZ: 14, LDN: 78, TKY: 145 },
-  services: [
-    { name: "Content Delivery Network (Edge)", status: "OPTIMAL", ping: "14ms" },
-    { name: "AI Inference Cluster (Gemini)", status: "ONLINE", ping: "18ms" },
-    { name: "PostgreSQL Database Engine", status: "HEALTHY", ping: "2ms" },
-    { name: "Web Audio Synthesizer Node", status: "READY", ping: "< 1ms" },
-  ],
-  cpuLoad: 24,
-  memoryUsage: 45,
-};
+const STACK = [
+  { icon: FaReact, label: 'React' },
+  { icon: SiTypescript, label: 'TypeScript' },
+  { icon: SiTailwindcss, label: 'Tailwind' },
+  { icon: FaJs, label: 'JavaScript' },
+  { icon: Zap, label: 'Vite' },
+];
 
 export function SystemInfra() {
   const { toronto, london, tokyo } = useWorldClocks();
 
-  const { data: infra = FALLBACK_INFRA } = useQuery<InfraMetrics>({
-    queryKey: ['system-infra'],
-    queryFn: async () => {
-      const jitter = (base: number, range: number) => base + Math.floor(Math.random() * range);
-      const yyz = jitter(12, 5);
-      return {
-        ...FALLBACK_INFRA,
-        latencies: { YYZ: yyz, LDN: jitter(74, 8), TKY: jitter(142, 12) },
-        services: FALLBACK_INFRA.services.map((svc, i) =>
-          i < 2 ? { ...svc, ping: `${yyz + i * 4}ms` } : svc,
-        ),
-        cpuLoad: jitter(18, 10),
-        memoryUsage: jitter(42, 5),
-      };
-    },
-    refetchInterval: 5000,
-  });
+  const nodes = [
+    { loc: 'TORONTO (YYZ)', zone: 'America/Toronto', time: toronto, local: true },
+    { loc: 'LONDON (LDN)', zone: 'Europe/London', time: london, local: false },
+    { loc: 'TOKYO (TKY)', zone: 'Asia/Tokyo', time: tokyo, local: false },
+  ];
 
   return (
     <section className="py-24 border-t border-white/10 bg-steel-950/60 relative" id="infra">
+      <HudTag code="06" name="Infra" />
       <div className="container mx-auto px-6">
-        
-        {/* Section Title */}
         <div className="mb-12">
           <div className="font-mono text-xs font-bold tracking-[0.25em] text-gold-400 mb-2 uppercase flex items-center gap-2">
             <Zap className="w-4 h-4 text-gold-400" />
-            LIVE SYSTEM TELEMETRY
+            WHAT THIS SITE RUNS ON
           </div>
           <h2 className="text-3xl md:text-4xl font-display text-white tracking-wider">
-            SYSTEM INFRASTRUCTURE & NODES
+            SYSTEM SPECS
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Node 1: Live Status & Load */}
+          {/* Facts counted from the site */}
           <motion.div
             className="rounded-2xl bg-steel-950 border border-white/10 p-6 flex flex-col justify-between scanline hover:border-gold-400/40 transition-colors"
             initial={{ opacity: 0, y: 30 }}
@@ -84,51 +53,35 @@ export function SystemInfra() {
             <div className="flex justify-between items-start mb-6">
               <span className="font-mono text-[11px] tracking-widest text-steel-400 uppercase flex items-center gap-1.5">
                 <Activity className="w-3.5 h-3.5 text-gold-400" />
-                UPLINK_STATUS
+                PAGE_FACTS
               </span>
-              <div className="flex items-center gap-2 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30">
-                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-mono text-[10px] font-bold tracking-widest text-emerald-400">
-                  {infra.status}
+              <div className="flex items-center gap-2 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/30">
+                <span className="font-mono text-[10px] font-bold tracking-widest text-gold-300">
+                  COUNTED
                 </span>
               </div>
             </div>
 
-            <div className="space-y-4 my-4">
-              <div>
-                <div className="flex justify-between font-mono text-xs text-steel-400 mb-1">
-                  <span>CPU LOAD</span>
-                  <span className="text-gold-400 font-bold">{infra.cpuLoad}%</span>
+            <div className="space-y-4 my-4 font-mono text-xs">
+              {[
+                { label: 'Pages', value: String(PAGE_COUNT) },
+                { label: 'Sections', value: String(SECTION_COUNT) },
+                { label: 'Projects shown', value: String(projects.length) },
+              ].map((fact) => (
+                <div key={fact.label} className="flex items-center justify-between border-b border-white/5 pb-3">
+                  <span className="uppercase tracking-widest text-steel-400">{fact.label}</span>
+                  <span className="font-display text-lg text-gold-300">{fact.value}</span>
                 </div>
-                <div className="w-full h-2 bg-steel-900 rounded-full overflow-hidden border border-white/5">
-                  <div
-                    className="h-full bg-gradient-to-r from-gold-500 to-gold-300 transition-all duration-500"
-                    style={{ width: `${infra.cpuLoad}%` }}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between font-mono text-xs text-steel-400 mb-1">
-                  <span>MEMORY UTILIZATION</span>
-                  <span className="text-gold-400 font-bold">{infra.memoryUsage}%</span>
-                </div>
-                <div className="w-full h-2 bg-steel-900 rounded-full overflow-hidden border border-white/5">
-                  <div
-                    className="h-full bg-gradient-to-r from-steel-500 to-steel-300 transition-all duration-500"
-                    style={{ width: `${infra.memoryUsage}%` }}
-                  />
-                </div>
-              </div>
+              ))}
             </div>
 
-            <div className="pt-4 border-t border-white/10 flex justify-between items-center font-mono text-xs">
-              <span className="text-steel-400">GLOBAL UPTIME</span>
-              <span className="text-emerald-400 font-bold">{infra.uptime}%</span>
+            <div className="pt-2 flex justify-between items-center font-mono text-xs">
+              <span className="text-steel-400">SOURCE OF TRUTH</span>
+              <span className="text-gold-400 font-bold">THIS SITE</span>
             </div>
           </motion.div>
 
-          {/* Node 2: Global Clocks & Latencies */}
+          {/* Real clocks, no invented ping */}
           <motion.div
             className="rounded-2xl bg-steel-950 border border-white/10 p-6 flex flex-col justify-between scanline hover:border-gold-400/40 transition-colors"
             initial={{ opacity: 0, y: 30 }}
@@ -139,44 +92,36 @@ export function SystemInfra() {
             <div className="mb-4">
               <span className="font-mono text-[11px] tracking-widest text-steel-400 uppercase flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-gold-400" />
-                GLOBAL_EDGE_NODES
+                LOCAL_TIME_BY_ZONE
               </span>
             </div>
 
             <div className="space-y-3">
-              {[
-                { loc: 'TORONTO (YYZ)', time: toronto, ping: `${infra.latencies.YYZ}ms`, active: true },
-                { loc: 'LONDON (LDN)', time: london, ping: `${infra.latencies.LDN}ms`, active: false },
-                { loc: 'TOKYO (TKY)', time: tokyo, ping: `${infra.latencies.TKY}ms`, active: false },
-              ].map((node) => (
+              {nodes.map((node) => (
                 <div
                   key={node.loc}
                   className={`flex justify-between items-center px-4 py-2.5 rounded-xl font-mono text-xs border ${
-                    node.active
-                      ? 'bg-gold-400/10 border-gold-400/40 text-gold-300 shadow-[0_0_12px_rgba(255,62,62,0.15)]'
+                    node.local
+                      ? 'bg-gold-400/10 border-gold-400/40 text-gold-300'
                       : 'bg-steel-900/60 border-white/5 text-steel-400'
                   }`}
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col gap-0.5">
                     <span className="font-bold tracking-wider">{node.loc}</span>
+                    <span className="text-[9px] tracking-widest text-steel-500">{node.zone}</span>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-white">{node.time}</span>
-                    <span className="text-[10px] text-gold-400 font-bold px-1.5 py-0.5 rounded bg-gold-400/10 border border-gold-400/30">
-                      {node.ping}
-                    </span>
-                  </div>
+                  <span className="text-white tabular-nums">{node.time}</span>
                 </div>
               ))}
             </div>
 
             <div className="pt-4 border-t border-white/10 flex justify-between items-center font-mono text-xs">
-              <span className="text-steel-400">ROUTING PROTOCOL</span>
-              <span className="text-gold-400 font-bold">ANYCAST v6</span>
+              <span className="text-steel-400">CLOCK SOURCE</span>
+              <span className="text-gold-400 font-bold">DEVICE</span>
             </div>
           </motion.div>
 
-          {/* Node 3: Core Technology Manifest */}
+          {/* The real stack */}
           <motion.div
             className="rounded-2xl bg-steel-950 border border-white/10 p-6 flex flex-col justify-between scanline hover:border-gold-400/40 transition-colors"
             initial={{ opacity: 0, y: 30 }}
@@ -191,18 +136,10 @@ export function SystemInfra() {
               </span>
             </div>
 
-            <div className="grid grid-cols-4 gap-2.5 mb-4">
-              {[
-                { icon: FaReact, label: 'React 19' },
-                { icon: SiTypescript, label: 'TS 5.9' },
-                { icon: FaNodeJs, label: 'Node 24' },
-                { icon: SiExpress, label: 'Express' },
-                { icon: SiPostgresql, label: 'PostgreSQL' },
-                { icon: SiTailwindcss, label: 'Tailwind' },
-                { icon: FaJs, label: 'ESNext' },
-              ].map((Tech, i) => (
+            <div className="grid grid-cols-3 gap-2.5 mb-4">
+              {STACK.map((Tech) => (
                 <div
-                  key={i}
+                  key={Tech.label}
                   className="p-3 rounded-xl bg-steel-900/80 border border-white/10 flex flex-col items-center justify-center gap-1 text-steel-300 hover:text-gold-400 hover:border-gold-400/40 transition-all duration-300 group"
                   title={Tech.label}
                 >
@@ -216,13 +153,12 @@ export function SystemInfra() {
 
             <div className="pt-4 border-t border-white/10 flex justify-between items-center font-mono text-xs">
               <span className="text-steel-400 flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> SECURITY STATUS
+                <ShieldCheck className="w-3.5 h-3.5 text-gold-400" /> THIS SITE IS
               </span>
-              <span className="text-emerald-400 font-bold">ENCRYPTED</span>
+              <span className="text-gold-400 font-bold">STATIC</span>
             </div>
           </motion.div>
         </div>
-
       </div>
     </section>
   );

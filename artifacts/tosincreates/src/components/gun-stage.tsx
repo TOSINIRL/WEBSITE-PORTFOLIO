@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { projects } from '@/data/projects';
 import { site } from '@/data/site';
+import { HudTag } from '@/components/hud-frame';
 
 type SlipSize = 'big' | 'tag';
 
@@ -25,10 +26,13 @@ const PROJECTS: SlipDef[] = projects.map((project, index) => ({
   href: project.link,
 }));
 
+// Numbers here are counted from the project data, so none of them are guesses.
+const LIVE_LINKS = projects.filter((project) => project.link).length;
+
 const ABOUT: SlipDef[] = [
   { kind: 'tosin', size: 'big', word: 'Tosin', sub: 'Software developer', kicker: 'ABOUT', detail: 'A software developer with a curious mind.' },
-  { kind: 'apps', size: 'big', word: '50 apps', sub: 'Built & shipped', kicker: 'NUMBERS', detail: 'Fifty apps built and shipped so far.' },
-  { kind: 'brands', size: 'big', word: '30 brands', sub: 'Trusted by', kicker: 'NUMBERS', detail: 'Thirty brands trusted the work.' },
+  { kind: 'projects', size: 'big', word: `${projects.length} projects`, sub: 'In the work grid', kicker: 'NUMBERS', detail: `${projects.length} projects are listed in the work section on this page.` },
+  { kind: 'live', size: 'big', word: `${LIVE_LINKS} live sites`, sub: 'Open from a card', kicker: 'NUMBERS', detail: `${LIVE_LINKS} of the project cards open a live site. The others give the source code.` },
 ];
 
 const PROCESS: SlipDef[] = [
@@ -512,6 +516,7 @@ export function GunStage() {
 
   return (
     <section id="hero" ref={sectionRef} className="gun-stage">
+      <HudTag code="01" name="Stage" />
       <div className="gun-inner">
         <div className="gun-left">
           <div className="gun-label">

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { HudTag } from '@/components/hud-frame';
 
 const LOG_LINES = [
   '> Initiating agentic sequence...',
@@ -35,6 +36,7 @@ export function About() {
 
   return (
     <section className="py-32 relative z-10" id="about">
+      <HudTag code="02" name="About" />
       <div className="container mx-auto px-6">
         
         {/* About Card */}

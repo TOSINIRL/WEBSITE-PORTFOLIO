@@ -1374,3 +1374,126 @@
     transition: none;
   }
 }
+
+/* ============================================================
+   HUD FRAME: thin gold frame, corner brackets, section codenames
+   ============================================================ */
+.hud-frame {
+  position: fixed;
+  inset: 8px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.hud-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 0 solid rgba(240, 192, 74, 0.5);
+}
+
+.hud-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.hud-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.hud-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.hud-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.hud-ticks {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 160px;
+  transform: translateY(-50%);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(240, 192, 74, 0.45) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+.hud-ticks--left {
+  left: 0;
+}
+
+.hud-ticks--right {
+  right: 0;
+}
+
+.hud-tag {
+  position: absolute;
+  top: 86px;
+  left: 26px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(240, 192, 74, 0.62);
+  pointer-events: none;
+}
+
+.hud-tag__code {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.hud-tag__rule {
+  width: 22px;
+  height: 1px;
+  background: rgba(240, 192, 74, 0.45);
+}
+
+@media (max-width: 640px) {
+  .hud-frame {
+    inset: 6px;
+  }
+
+  .hud-corner {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hud-ticks {
+    height: 90px;
+    width: 4px;
+  }
+
+  .hud-tag {
+    left: 24px;
+    top: 76px;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-tag,
+  .hud-frame {
+    transition: none;
+  }
+}

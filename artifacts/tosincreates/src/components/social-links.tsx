@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
+import { HudTag } from '@/components/hud-frame';
 import { FaDiscord, FaYoutube } from 'react-icons/fa';
 
 export function SocialLinks() {
   return (
     <section className="py-24 relative overflow-hidden" id="socials">
+      <HudTag code="04" name="Channels" />
       <div className="container mx-auto px-6">
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

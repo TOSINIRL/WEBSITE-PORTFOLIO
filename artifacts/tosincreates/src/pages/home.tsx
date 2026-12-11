@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Preloader } from '@/components/preloader';
 import { Navbar } from '@/components/navbar';
+import { HudFrame } from '@/components/hud-frame';
 import { Hero } from '@/components/hero';
 import { About } from '@/components/about';
 import { Marquee } from '@/components/marquee';
@@ -48,6 +49,7 @@ export default function Home() {
           }}
         >
           <Navbar />
+          <HudFrame />
           <main>
             <Hero />
             <About />

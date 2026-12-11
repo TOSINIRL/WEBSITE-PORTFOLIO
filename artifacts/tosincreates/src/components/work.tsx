@@ -4,6 +4,7 @@ import { ExternalLink, LayoutGrid, Search, Sparkles } from 'lucide-react';
 import { ProjectModal } from './project-modal';
 import { soundEngine } from '@/lib/audio';
 import { projects, type Project } from '@/data/projects';
+import { HudTag } from '@/components/hud-frame';
 
 export type { Project } from '@/data/projects';
 
@@ -89,6 +90,7 @@ export function Work() {
 
   return (
     <section className="py-28 relative" id="work">
+      <HudTag code="03" name="Work" />
       <div className="container mx-auto px-6">
         {/* Header */}
         <motion.div

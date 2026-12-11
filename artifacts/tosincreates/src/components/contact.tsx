@@ -4,6 +4,7 @@ import { FaDiscord, FaYoutube } from 'react-icons/fa';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { soundEngine } from '@/lib/audio';
 import { site } from '@/data/site';
+import { HudTag } from '@/components/hud-frame';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -57,6 +58,7 @@ export function Contact() {
 
   return (
     <section className="py-28 relative" id="contact">
+      <HudTag code="05" name="Uplink" />
       <div className="container mx-auto px-6 max-w-4xl">
         <motion.div
           className="rounded-3xl bg-steel-950/90 border border-white/10 p-8 md:p-14 shadow-2xl shadow-gold-400/5 relative overflow-hidden scanline"
