@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Preloader } from '@/components/preloader';
 import { Navbar } from '@/components/navbar';
 import { Hero } from '@/components/hero';
@@ -12,6 +12,21 @@ import { Footer } from '@/components/footer';
 
 export default function Home() {
   const [ready, setReady] = useState(false);
+  const [shown, setShown] = useState(false);
+
+  // Mount the page only after the preloader finishes, so its heavy styles
+  // (blur cards, marquee, aura glow) do not run behind the loader.
+  useEffect(() => {
+    if (!ready) return;
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setShown(true));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      if (inner) cancelAnimationFrame(inner);
+    };
+  }, [ready]);
 
   return (
     <>
@@ -21,26 +36,27 @@ export default function Home() {
       <Preloader onComplete={() => setReady(true)} />
 
       {/* Fade in main content after preloader */}
-      <div
-        className="relative z-10"
-        style={{
-          opacity: ready ? 1 : 0,
-          transition: 'opacity 1s ease',
-          visibility: ready ? 'visible' : 'hidden',
-        }}
-      >
-        <Navbar />
-        <main>
-          <Hero />
-          <About />
-          <Marquee />
-          <Work />
-          <SocialLinks />
-          <Contact />
-          <SystemInfra />
-        </main>
-        <Footer />
-      </div>
+      {ready && (
+        <div
+          className="relative z-10"
+          style={{
+            opacity: shown ? 1 : 0,
+            transition: 'opacity 0.8s ease',
+          }}
+        >
+          <Navbar />
+          <main>
+            <Hero />
+            <About />
+            <Marquee />
+            <Work />
+            <SocialLinks />
+            <Contact />
+            <SystemInfra />
+          </main>
+          <Footer />
+        </div>
+      )}
     </>
   );
 }

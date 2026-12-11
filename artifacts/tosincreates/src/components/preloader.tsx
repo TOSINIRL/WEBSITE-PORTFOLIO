@@ -5,11 +5,27 @@ interface Props {
   onComplete: () => void;
 }
 
+// Coarse levels drive React renders. The live number and status text are
+// written straight to the DOM, so the counter does not re-render 100 times.
+const levelFor = (p: number) =>
+  p >= 100 ? 100 : p >= 85 ? 85 : p >= 65 ? 65 : p >= 40 ? 40 : 0;
+
+const statusFor = (p: number) =>
+  p >= 100
+    ? "SYSTEM ONLINE"
+    : p >= 85
+      ? "FINALIZING EXPERIENCE"
+      : p >= 50
+        ? "LOADING ASSETS"
+        : "INITIALIZING PORTFOLIO";
+
 export function Preloader({ onComplete }: Props) {
-  const [count, setCount] = useState(0);
+  const [level, setLevel] = useState(0);
   const [visible, setVisible] = useState(true);
   const [isExploding, setIsExploding] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const counterRef = useRef<HTMLSpanElement>(null);
+  const statusRef = useRef<HTMLSpanElement>(null);
   const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
@@ -26,7 +42,7 @@ export function Preloader({ onComplete }: Props) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = 1;
     let width = 0;
     let height = 0;
     const resize = () => {
@@ -109,7 +125,7 @@ export function Preloader({ onComplete }: Props) {
 
   // Time-based counter: smooth at any frame rate, steady at first and surging toward 100%
   useEffect(() => {
-    const DURATION = 1900;
+    const DURATION = 1000;
     const START_DELAY = 100;
     let rafId = 0;
     let startTs = 0;
@@ -123,13 +139,15 @@ export function Preloader({ onComplete }: Props) {
       if (finished) return;
       finished = true;
       progressRef.current = 1;
-      setCount(100);
+      if (counterRef.current) counterRef.current.textContent = "100";
+      if (statusRef.current) statusRef.current.textContent = statusFor(100);
+      setLevel(100);
       setIsExploding(true);
       if (fallbackTimer) clearTimeout(fallbackTimer);
       exitTimer = setTimeout(() => {
         setVisible(false);
-        doneTimer = setTimeout(() => onCompleteRef.current(), 600);
-      }, 450);
+        doneTimer = setTimeout(() => onCompleteRef.current(), 300);
+      }, 250);
     };
 
     const frame = (now: number) => {
@@ -138,16 +156,24 @@ export function Preloader({ onComplete }: Props) {
       const eased = Math.pow(t, 1.35);
       progressRef.current = eased;
 
-      const aura = auraRef.current;
-      if (aura) {
-        aura.style.opacity = String(Math.min(1, 0.2 + eased * 0.8));
-        aura.style.transform = `translate3d(0,0,0) scale(${0.85 + eased * 0.35})`;
-      }
-
       const shown = Math.round(eased * 100);
       if (shown !== lastShown) {
         lastShown = shown;
-        setCount(shown);
+        // Write the live number and status straight to the DOM.
+        if (counterRef.current) {
+          counterRef.current.textContent = String(shown).padStart(2, "0");
+        }
+        if (statusRef.current) {
+          statusRef.current.textContent = statusFor(shown);
+        }
+        // Update the aura only when the number changes, not on every frame.
+        const aura = auraRef.current;
+        if (aura) {
+          aura.style.opacity = String(Math.min(1, 0.2 + eased * 0.8));
+          aura.style.transform = `translate3d(0,0,0) scale(${0.85 + eased * 0.35})`;
+        }
+        // React only re-renders when the coarse level changes (4 times).
+        setLevel(levelFor(shown));
       }
 
       if (t < 1) {
@@ -156,8 +182,15 @@ export function Preloader({ onComplete }: Props) {
       }
       finish();
     };
+    // A hidden tab does not run animation frames, so the counter would sit at
+    // 00% and then jump. Skip the intro instead.
+    if (document.hidden) {
+      finish();
+      return;
+    }
+
     rafId = requestAnimationFrame(frame);
-    fallbackTimer = setTimeout(finish, 5000);
+    fallbackTimer = setTimeout(finish, 4000);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -167,20 +200,11 @@ export function Preloader({ onComplete }: Props) {
     };
   }, []);
 
-  // Keep the status text in sync with the loading progress.
-  const getStatusText = () => {
-    if (count === 100) return "SYSTEM ONLINE";
-    if (count >= 85) return "FINALIZING EXPERIENCE";
-    if (count >= 50) return "LOADING ASSETS";
-    return "INITIALIZING PORTFOLIO";
-  };
-
-  // Determine shake intensity class based on count
+  // Determine shake intensity class based on the coarse level
   const getIntensityClass = () => {
-    if (count === 100) return "mob-intensity-critical";
-    if (count >= 85) return "mob-intensity-critical";
-    if (count >= 65) return "mob-intensity-high";
-    if (count >= 40) return "mob-intensity-mid";
+    if (level >= 85) return "mob-intensity-critical";
+    if (level >= 65) return "mob-intensity-high";
+    if (level >= 40) return "mob-intensity-mid";
     return "";
   };
 
@@ -216,7 +240,7 @@ export function Preloader({ onComplete }: Props) {
           <div ref={auraRef} className="shigeo-aura" style={{ opacity: 0.2 }} />
 
           {/* Electric energy flash when > 80% */}
-          {count > 80 && (
+          {level >= 85 && (
             <motion.div
               animate={{ opacity: [0.1, 0.4, 0.1, 0.5, 0.1] }}
               transition={{ repeat: Infinity, duration: 0.24, ease: "linear" }}
@@ -239,13 +263,14 @@ export function Preloader({ onComplete }: Props) {
             {/* Percentage Counter */}
             <div className="mob-counter flex items-baseline justify-center">
               <span
+                ref={counterRef}
                 className={`font-display ${
-                  count === 100
+                  level === 100
                     ? "text-white drop-shadow-[0_0_80px_#ff3e3e]"
                     : "text-[#ff3e3e]"
                 }`}
               >
-                {String(count).padStart(2, "0")}
+                00
               </span>
               <span className="mob-percent text-[#ff3e3e] font-display ml-2">
                 %
@@ -255,7 +280,7 @@ export function Preloader({ onComplete }: Props) {
             {/* Status Line with Pulsing Red Indicator */}
             <div className="mob-status font-mono text-xs font-extrabold tracking-[0.45em] text-[#ff3e3e] flex items-center gap-3">
               <div className="status-pulse" />
-              <span>{getStatusText()}</span>
+              <span ref={statusRef}>{statusFor(0)}</span>
             </div>
           </div>
         </motion.div>
