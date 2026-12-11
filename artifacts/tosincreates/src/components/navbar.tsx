@@ -55,7 +55,7 @@ export function Navbar() {
             <span className="text-white group-hover:text-primary transition-colors duration-300">
               TOSIN
             </span>
-            <span className="text-primary group-hover:text-cyan-400 transition-colors duration-300">
+            <span className="text-primary group-hover:text-gold-400 transition-colors duration-300">
               CREATES
             </span>
           </div>
@@ -86,7 +86,7 @@ export function Navbar() {
             <div className="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 font-mono text-xs font-semibold tracking-widest text-white/80">
               <span className="text-primary font-bold">YYZ</span>
               <span className="text-white/20">|</span>
-              <span className="min-w-[65px] text-cyan-300">{toronto}</span>
+              <span className="min-w-[65px] text-gold-300">{toronto}</span>
             </div>
 
             {/* Mobile Menu Button */}
@@ -154,7 +154,7 @@ export function Navbar() {
               transition: "all 0.5s 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
             }}
           >
-            <div className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+            <div className="w-2 h-2 rounded-full bg-gold-400 animate-ping" />
             <span>TOSINCREATES_SYSTEM_ONLINE</span>
           </div>
         </div>

@@ -12,11 +12,11 @@ const ECOSYSTEM = [
 ];
 
 const FOOTER_LOGS = [
-  '> SYS_AGENT_LOG initialized...',
-  '> Monitoring all digital nodes...',
-  '> Encryption layer: ACTIVE',
-  '> Agentic pipeline: RUNNING',
-  '> Build 209.2-FINAL loaded.',
+  '> Page loaded.',
+  '> Fonts ready.',
+  '> Sections mounted.',
+  '> Project data loaded from one file.',
+  '> All done.',
 ];
 
 export function Footer() {
@@ -113,9 +113,9 @@ export function Footer() {
                 <div className="w-2 h-2 rounded-full bg-white/20" />
                 <div className="w-2 h-2 rounded-full bg-white/20" />
               </div>
-              <div className="font-mono text-[10px] text-white/40 tracking-widest ml-2">SYS_AGENT_LOG</div>
+              <div className="font-mono text-[10px] text-steel-400 tracking-widest ml-2">PAGE_LOG</div>
             </div>
-            <div className="p-4 font-mono text-[10px] text-primary/70 flex-1 overflow-hidden" ref={termRef}>
+            <div className="p-4 font-mono text-[11px] leading-relaxed text-gold-300/90 flex-1 overflow-hidden" ref={termRef}>
               {lines.map((line, idx) => (
                 <div key={idx} className="mb-1">{line}</div>
               ))}
@@ -126,14 +126,14 @@ export function Footer() {
           <div className="flex flex-col justify-center space-y-4">
             <div className="flex items-center gap-3 font-mono text-[10px] text-white/60 tracking-widest border border-white/5 bg-white/5 px-4 py-2 rounded">
               <div className="w-2 h-2 rounded-full bg-[#00ff9d] animate-pulse" />
-              ALL_SYSTEMS_OPERATIONAL
+              PAGE ONLINE
             </div>
             <div className="flex items-center gap-3 font-mono text-[10px] text-white/60 tracking-widest border border-white/5 bg-white/5 px-4 py-2 rounded">
               <Shield size={12} className="text-primary" />
-              ENCRYPTED_SESSION_ACTIVE
+              NO TRACKERS OR COOKIES
             </div>
             <div className="flex justify-between items-center mt-auto pt-2 text-white/30 font-mono text-[10px] tracking-widest">
-              <span>BUILD: 209.2-F</span>
+              <span>BUILD 2026</span>
               <span>© 2026 TOSIN CREATES.</span>
             </div>
           </div>
