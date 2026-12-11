@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, LayoutGrid, Search, Sparkles } from 'lucide-react';
 import { ProjectModal } from './project-modal';
@@ -55,24 +55,80 @@ const FALLBACK_PROJECTS: Project[] = [
 ];
 
 
+const TILT_DEGREES = 9;
+
+// 3D tilt that only writes transforms, so the browser can keep it on the GPU.
+// It stays off on touch screens and when the visitor asks for less motion.
+function TiltCard({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+  const enabled = useRef(false);
+
+  useEffect(() => {
+    enabled.current = window.matchMedia(
+      '(hover: hover) and (prefers-reduced-motion: no-preference)',
+    ).matches;
+    return () => {
+      if (frame.current) cancelAnimationFrame(frame.current);
+    };
+  }, []);
+
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el || !enabled.current || frame.current) return;
+    const rect = el.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width;
+    const py = (event.clientY - rect.top) / rect.height;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      el.dataset.tilting = 'true';
+      el.style.setProperty('--tilt-x', `${((0.5 - py) * TILT_DEGREES).toFixed(2)}deg`);
+      el.style.setProperty('--tilt-y', `${((px - 0.5) * TILT_DEGREES).toFixed(2)}deg`);
+      el.style.setProperty('--glare-x', `${((px - 0.5) * 70).toFixed(2)}%`);
+      el.style.setProperty('--glare-y', `${((py - 0.5) * 70).toFixed(2)}%`);
+    });
+  };
+
+  const onPointerLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    if (frame.current) {
+      cancelAnimationFrame(frame.current);
+      frame.current = 0;
+    }
+    el.dataset.tilting = 'false';
+    el.style.setProperty('--tilt-x', '0deg');
+    el.style.setProperty('--tilt-y', '0deg');
+  };
+
+  return (
+    <div
+      ref={ref}
+      className="tilt-3d"
+      data-tilting="false"
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      onPointerCancel={onPointerLeave}
+    >
+      <div className="tilt-face">{children}</div>
+    </div>
+  );
+}
+
 export function Work() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeProjectModal, setActiveProjectModal] = useState<Project | null>(null);
 
   const projects: Project[] = FALLBACK_PROJECTS;
 
   const filteredProjects = projects.filter((project) => {
-    const matchesCategory =
-      selectedCategory === "All" ||
-      project.category.toLowerCase() === selectedCategory.toLowerCase();
     const query = searchQuery.toLowerCase().trim();
-    const matchesSearch =
+    return (
       !query ||
       project.title.toLowerCase().includes(query) ||
       project.description.toLowerCase().includes(query) ||
-      project.tags.some((tag) => tag.toLowerCase().includes(query));
-    return matchesCategory && matchesSearch;
+      project.tags.some((tag) => tag.toLowerCase().includes(query))
+    );
   });
 
   const handleCardClick = (project: Project) => {
@@ -133,8 +189,8 @@ export function Work() {
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {filteredProjects.map((project, index) => (
+              <TiltCard key={project.id}>
               <motion.div
-                key={project.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
@@ -152,6 +208,11 @@ export function Work() {
                 onMouseEnter={() => soundEngine.playHover()}
                 className="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-slate-950/90 shadow-[0_20px_70px_rgba(0,0,0,0.5)] outline-none focus-visible:ring-2 focus-visible:ring-primary scanline"
               >
+                {/* Moving glare, moved with transform only */}
+                <div
+                  aria-hidden="true"
+                  className="tilt-glare pointer-events-none absolute inset-[-35%] z-20"
+                />
                 {/* Portrait project cover */}
                 <div className="absolute inset-0 overflow-hidden bg-slate-900">
                   <img
@@ -184,7 +245,7 @@ export function Work() {
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
                     <div className="flex flex-wrap gap-1.5">
                       {project.tags.slice(0, 3).map((tag) => (
                         <span
@@ -195,20 +256,31 @@ export function Work() {
                         </span>
                       ))}
                     </div>
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 font-bold group-hover:translate-x-1 transition-transform"
-                      >
-                        Visit Site <ExternalLink size={13} />
-                      </a>
-                    )}
+                      {project.link && (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          onMouseEnter={() => soundEngine.playHover()}
+                          className="group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-md border border-primary/60 bg-primary/10 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_0_25px_rgba(255,62,62,0.55)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          <span className="relative z-10">Visit Site</span>
+                          <ExternalLink
+                            size={15}
+                            className="relative z-10 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+                          />
+                          {/* Shine sweep on hover */}
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-500 group-hover/btn:translate-x-full"
+                          />
+                        </a>
+                      )}
                   </div>
                 </div>
               </motion.div>
+              </TiltCard>
             ))}
           </div>
         )}

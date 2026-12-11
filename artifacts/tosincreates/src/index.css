@@ -533,6 +533,52 @@
   }
 }
 
+/* 3D TILT CARDS (transform only, so the browser keeps it cheap) */
+.tilt-3d {
+  perspective: 1100px;
+}
+
+.tilt-3d > .tilt-face {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tilt-3d[data-tilting="true"] > .tilt-face {
+  transition: transform 110ms linear;
+}
+
+.tilt-glare {
+  opacity: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 32%,
+    transparent 62%
+  );
+  transform: translate3d(var(--glare-x, 0%), var(--glare-y, 0%), 0);
+  transition: opacity 380ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tilt-3d[data-tilting="true"] .tilt-glare {
+  opacity: 1;
+  transition: opacity 220ms ease, transform 110ms linear;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .tilt-3d > .tilt-face,
+  .tilt-glare {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tilt-glare {
+    opacity: 0 !important;
+  }
+}
+
 /* WORK CARD HOVER */
 .project-card-image-wrap {
   position: relative;
