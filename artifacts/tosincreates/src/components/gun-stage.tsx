@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { projects } from '@/data/projects';
+import { site } from '@/data/site';
 
 type SlipSize = 'big' | 'tag';
 
@@ -37,7 +38,15 @@ const PROCESS: SlipDef[] = [
 ];
 
 const CONTACT: SlipDef[] = [
-  { kind: 'hello', size: 'big', word: 'Hello@', sub: 'Contact form', kicker: 'CONTACT', detail: 'Say hello and tell me what you want to build.', href: '#contact' },
+  {
+    kind: 'hello',
+    size: 'big',
+    word: 'Hello@',
+    sub: site.contactEmail ? 'Email me' : 'Contact form',
+    kicker: 'CONTACT',
+    detail: 'Say hello and tell me what you want to build.',
+    href: site.contactEmail ? `mailto:${site.contactEmail}` : '#contact',
+  },
 ];
 
 const TAGS: SlipDef[] = ['UI', 'UX', 'Figma', 'Claude', 'React', 'Motion', '2026'].map((word) => ({

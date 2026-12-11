@@ -1,5 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { Shield } from 'lucide-react';
+import { site } from '@/data/site';
+
+// Every ecosystem link goes somewhere real. No dead "#" links.
+const ECOSYSTEM = [
+  { label: 'Agentic Logs', href: '#about' },
+  { label: 'System Specs', href: '#infra' },
+  { label: 'Selected Work', href: '#work' },
+  { label: 'Direct Uplink', href: '#contact' },
+  ...(site.contactEmail ? [{ label: 'Email Me', href: `mailto:${site.contactEmail}` }] : []),
+];
 
 const FOOTER_LOGS = [
   '> SYS_AGENT_LOG initialized...',
@@ -68,10 +78,23 @@ export function Footer() {
           <div className="md:col-span-4">
             <h4 className="font-mono text-xs tracking-widest text-primary mb-6 uppercase">Ecosystem</h4>
             <ul className="space-y-4">
-              {['Agentic Logs', 'System Specs', 'Design Ethics', 'Legal Uplink'].map((item) => (
-                <li key={item}>
-                  <a href="#" className="font-mono text-xs text-white/50 hover:text-white transition-colors uppercase">
-                    [{item}]
+              {ECOSYSTEM.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    onClick={
+                      item.href.startsWith('#')
+                        ? (e) => {
+                            e.preventDefault();
+                            document
+                              .getElementById(item.href.slice(1))
+                              ?.scrollIntoView({ behavior: 'smooth' });
+                          }
+                        : undefined
+                    }
+                    className="font-mono text-xs text-white/50 hover:text-gold-400 transition-colors uppercase"
+                  >
+                    [{item.label}]
                   </a>
                 </li>
               ))}
