@@ -99,14 +99,14 @@ export function Work() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="max-w-2xl">
-            <div className="font-mono text-xs font-bold tracking-[0.25em] text-cyan-400 mb-3 uppercase flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
+            <div className="font-mono text-xs font-bold tracking-[0.25em] text-gold-400 mb-3 uppercase flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-gold-400" />
               PORTFOLIO MATRIX
             </div>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-white tracking-wider mb-4">
               DEPLOYED ECOSYSTEMS
             </h2>
-            <p className="text-slate-400 text-base md:text-lg font-light leading-relaxed">
+            <p className="text-steel-400 text-base md:text-lg font-light leading-relaxed">
               Curated selection of high-fidelity digital platforms, autonomous AI agent pipelines, and interactive cybernetic web systems.
             </p>
           </div>
@@ -117,16 +117,16 @@ export function Work() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-white/10">
           {/* Search Input */}
           <div className="relative w-full sm:w-64">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-steel-400" />
             <input
               type="text"
               placeholder="Search matrix..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-900/80 border border-white/10 focus:border-cyan-500/50 rounded-xl pl-10 pr-4 py-2 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500/50 transition-all"
+              className="w-full bg-steel-900/80 border border-white/10 focus:border-gold-400/50 rounded-xl pl-10 pr-4 py-2 text-xs font-mono text-white placeholder-steel-500 focus:outline-none focus:ring-1 focus:ring-gold-400/40 transition-all"
             />
           </div>
-          <div className="flex items-center gap-2 text-[10px] font-mono font-bold tracking-[0.2em] text-slate-500 uppercase">
+          <div className="flex items-center gap-2 text-[10px] font-mono font-bold tracking-[0.2em] text-steel-500 uppercase">
             <LayoutGrid className="h-4 w-4 text-primary" aria-hidden="true" />
             Click a card for full details
           </div>
@@ -134,7 +134,7 @@ export function Work() {
 
         {/* Project grid */}
         {filteredProjects.length === 0 ? (
-          <div className="text-center py-16 text-slate-500 font-mono text-sm">
+          <div className="text-center py-16 text-steel-500 font-mono text-sm">
             NO_PROJECTS_FOUND_MATCHING_FILTER
           </div>
         ) : (
@@ -148,7 +148,7 @@ export function Work() {
                 transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 data-card
                 onMouseEnter={() => soundEngine.playHover()}
-                className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-slate-950/90 shadow-[0_20px_70px_rgba(0,0,0,0.5)] scanline"
+                className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-steel-950/90 shadow-[0_20px_70px_rgba(0,0,0,0.5)] scanline"
               >
                 {/* Full-card button so the card opens on click and on Enter */}
                 <button
@@ -163,7 +163,7 @@ export function Work() {
                   className="tilt-glare pointer-events-none absolute inset-[-35%] z-20"
                 />
                 {/* Portrait project cover */}
-                <div className="absolute inset-0 overflow-hidden bg-slate-900">
+                <div className="absolute inset-0 overflow-hidden bg-steel-900">
                   <img
                     src={project.image}
                     alt={project.title}
@@ -171,11 +171,11 @@ export function Work() {
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/20 to-transparent" />
                 </div>
 
                 <div className="pointer-events-none absolute left-3 right-3 top-3 z-10 flex items-center justify-between">
-                  <span className="rounded border border-cyan-500/40 bg-slate-900/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-300 backdrop-blur">
+                  <span className="rounded border border-gold-400/40 bg-steel-900/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-gold-300 backdrop-blur">
                     {project.category}
                   </span>
                   {project.featured && (
@@ -188,10 +188,10 @@ export function Work() {
                 {/* Project details overlaid to preserve the portrait card shape */}
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                   <div>
-                    <h3 className="text-2xl font-display text-white group-hover:text-cyan-300 transition-colors uppercase mb-2">
+                    <h3 className="text-2xl font-display text-white group-hover:text-gold-300 transition-colors uppercase mb-2">
                       {project.title}
                     </h3>
-                    <p className="text-slate-400 text-sm font-sans line-clamp-2 leading-relaxed mb-6">
+                    <p className="text-steel-400 text-sm font-sans line-clamp-2 leading-relaxed mb-6">
                       {project.description}
                     </p>
                   </div>
@@ -201,7 +201,7 @@ export function Work() {
                       {project.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-[10px] tracking-wider px-2 py-0.5 bg-slate-900 border border-white/10 text-slate-400 rounded"
+                          className="font-mono text-[10px] tracking-wider px-2 py-0.5 bg-steel-900 border border-white/10 text-steel-400 rounded"
                         >
                           {tag}
                         </span>

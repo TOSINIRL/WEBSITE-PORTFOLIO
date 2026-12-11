@@ -59,7 +59,7 @@ export function Contact() {
     <section className="py-28 relative" id="contact">
       <div className="container mx-auto px-6 max-w-4xl">
         <motion.div
-          className="rounded-3xl bg-slate-950/90 border border-white/10 p-8 md:p-14 shadow-2xl shadow-cyan-500/5 relative overflow-hidden scanline"
+          className="rounded-3xl bg-steel-950/90 border border-white/10 p-8 md:p-14 shadow-2xl shadow-gold-400/5 relative overflow-hidden scanline"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -67,16 +67,16 @@ export function Contact() {
         >
           {/* Header Tag */}
           <div className="flex justify-center mb-6">
-            <span className="font-mono text-xs font-bold tracking-[0.25em] text-cyan-400 bg-cyan-950/60 border border-cyan-500/30 px-6 py-2 rounded-full uppercase">
+            <span className="font-mono text-xs font-bold tracking-[0.25em] text-gold-400 bg-gold-400/10 border border-gold-400/30 px-6 py-2 rounded-full uppercase">
               DIRECT TRANSMISSION PROTOCOL
             </span>
           </div>
 
           <h2 className="text-4xl md:text-6xl font-display text-center mb-4 text-white uppercase tracking-wider">
-            INITIATE <span className="text-cyan-400">UPLINK</span>
+            INITIATE <span className="text-gold-400">UPLINK</span>
           </h2>
 
-          <p className="text-slate-400 text-center text-sm md:text-base max-w-xl mx-auto mb-10 font-sans">
+          <p className="text-steel-400 text-center text-sm md:text-base max-w-xl mx-auto mb-10 font-sans">
             Allocating encrypted bandwidth for high-impact creative engineering, brand collaborations, and autonomous AI systems.
           </p>
 
@@ -84,7 +84,7 @@ export function Contact() {
           <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block font-mono text-xs text-slate-400 uppercase tracking-widest mb-2">
+                <label className="block font-mono text-xs text-steel-400 uppercase tracking-widest mb-2">
                   TRANSMITTER NAME *
                 </label>
                 <input
@@ -93,12 +93,12 @@ export function Contact() {
                   placeholder="e.g. Alex Vance"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-slate-900/90 border border-white/10 focus:border-cyan-500/60 rounded-xl px-4 py-3 text-sm font-sans text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-cyan-500/50 transition-all"
+                  className="w-full bg-steel-900/90 border border-white/10 focus:border-gold-400/60 rounded-xl px-4 py-3 text-sm font-sans text-white placeholder-steel-600 focus:outline-none focus:ring-1 focus:ring-gold-400/40 transition-all"
                 />
               </div>
 
               <div>
-                <label className="block font-mono text-xs text-slate-400 uppercase tracking-widest mb-2">
+                <label className="block font-mono text-xs text-steel-400 uppercase tracking-widest mb-2">
                   ENCRYPTED EMAIL *
                 </label>
                 <input
@@ -107,13 +107,13 @@ export function Contact() {
                   placeholder="alex@nexus.io"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-slate-900/90 border border-white/10 focus:border-cyan-500/60 rounded-xl px-4 py-3 text-sm font-sans text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-cyan-500/50 transition-all"
+                  className="w-full bg-steel-900/90 border border-white/10 focus:border-gold-400/60 rounded-xl px-4 py-3 text-sm font-sans text-white placeholder-steel-600 focus:outline-none focus:ring-1 focus:ring-gold-400/40 transition-all"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-mono text-xs text-slate-400 uppercase tracking-widest mb-2">
+              <label className="block font-mono text-xs text-steel-400 uppercase tracking-widest mb-2">
                 TRANSMISSION SUBJECT
               </label>
               <input
@@ -121,12 +121,12 @@ export function Contact() {
                 placeholder="Project Inquiry / Platform Architecture"
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                className="w-full bg-slate-900/90 border border-white/10 focus:border-cyan-500/60 rounded-xl px-4 py-3 text-sm font-sans text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-cyan-500/50 transition-all"
+                className="w-full bg-steel-900/90 border border-white/10 focus:border-gold-400/60 rounded-xl px-4 py-3 text-sm font-sans text-white placeholder-steel-600 focus:outline-none focus:ring-1 focus:ring-gold-400/40 transition-all"
               />
             </div>
 
             <div>
-              <label className="block font-mono text-xs text-slate-400 uppercase tracking-widest mb-2">
+              <label className="block font-mono text-xs text-steel-400 uppercase tracking-widest mb-2">
                 TRANSMISSION MESSAGE *
               </label>
               <textarea
@@ -135,7 +135,7 @@ export function Contact() {
                 placeholder="Details regarding your platform vision, timeline, and scope..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full bg-slate-900/90 border border-white/10 focus:border-cyan-500/60 rounded-xl px-4 py-3 text-sm font-sans text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-cyan-500/50 transition-all resize-none"
+                className="w-full bg-steel-900/90 border border-white/10 focus:border-gold-400/60 rounded-xl px-4 py-3 text-sm font-sans text-white placeholder-steel-600 focus:outline-none focus:ring-1 focus:ring-gold-400/40 transition-all resize-none"
               />
             </div>
 
@@ -158,7 +158,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="w-full py-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 font-bold font-mono text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20"
+              className="w-full py-4 rounded-xl bg-gold-400 hover:bg-gold-300 disabled:opacity-50 text-steel-950 font-bold font-mono text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-gold-400/20"
             >
               {status === 'submitting' ? (
                 <>
@@ -174,11 +174,11 @@ export function Contact() {
             </button>
 
             {site.contactEmail && (
-              <p className="text-center font-mono text-xs text-slate-500">
+              <p className="text-center font-mono text-xs text-steel-500">
                 Or email directly:{' '}
                 <a
                   href={`mailto:${site.contactEmail}`}
-                  className="text-cyan-400 hover:underline"
+                  className="text-gold-400 hover:underline"
                 >
                   {site.contactEmail}
                 </a>
@@ -192,7 +192,7 @@ export function Contact() {
               href="https://discord.gg/RSez8hxtJS"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-slate-900 border border-white/10 hover:border-indigo-500/50 hover:text-indigo-400 transition-all duration-300 font-mono text-xs tracking-widest uppercase text-slate-300"
+              className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-steel-900 border border-white/10 hover:border-indigo-500/50 hover:text-indigo-400 transition-all duration-300 font-mono text-xs tracking-widest uppercase text-steel-300"
             >
               <FaDiscord className="text-base text-indigo-400" />
               <span>DISCORD</span>
@@ -201,7 +201,7 @@ export function Contact() {
               href="https://youtube.com/@tosinirl?sub_confirmation=1"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-slate-900 border border-white/10 hover:border-red-500/50 hover:text-red-400 transition-all duration-300 font-mono text-xs tracking-widest uppercase text-slate-300"
+              className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-steel-900 border border-white/10 hover:border-red-500/50 hover:text-red-400 transition-all duration-300 font-mono text-xs tracking-widest uppercase text-steel-300"
             >
               <FaYoutube className="text-base text-red-400" />
               <span>YOUTUBE</span>

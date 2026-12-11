@@ -24,6 +24,18 @@
   --color-gold-300: #ffe9a8;
   --color-gold-400: #f0c04a;
   --color-gold-500: #c99a2e;
+
+  /* Steel for dials, gauges and quiet labels */
+  --color-steel-100: #f2f4f7;
+  --color-steel-200: #e2e6ec;
+  --color-steel-300: #c4cbd5;
+  --color-steel-400: #9aa3af;
+  --color-steel-500: #737d8c;
+  --color-steel-600: #4d5663;
+  --color-steel-700: #343b45;
+  --color-steel-800: #23282f;
+  --color-steel-900: #171a1f;
+  --color-steel-950: #0f1115;
 }
 
 @theme inline {

@@ -58,13 +58,13 @@ export function SystemInfra() {
   });
 
   return (
-    <section className="py-24 border-t border-white/10 bg-slate-950/60 relative" id="infra">
+    <section className="py-24 border-t border-white/10 bg-steel-950/60 relative" id="infra">
       <div className="container mx-auto px-6">
         
         {/* Section Title */}
         <div className="mb-12">
-          <div className="font-mono text-xs font-bold tracking-[0.25em] text-cyan-400 mb-2 uppercase flex items-center gap-2">
-            <Zap className="w-4 h-4 text-cyan-400" />
+          <div className="font-mono text-xs font-bold tracking-[0.25em] text-gold-400 mb-2 uppercase flex items-center gap-2">
+            <Zap className="w-4 h-4 text-gold-400" />
             LIVE SYSTEM TELEMETRY
           </div>
           <h2 className="text-3xl md:text-4xl font-display text-white tracking-wider">
@@ -75,15 +75,15 @@ export function SystemInfra() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Node 1: Live Status & Load */}
           <motion.div
-            className="rounded-2xl bg-slate-950 border border-white/10 p-6 flex flex-col justify-between scanline hover:border-cyan-500/40 transition-colors"
+            className="rounded-2xl bg-steel-950 border border-white/10 p-6 flex flex-col justify-between scanline hover:border-gold-400/40 transition-colors"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="flex justify-between items-start mb-6">
-              <span className="font-mono text-[11px] tracking-widest text-slate-400 uppercase flex items-center gap-1.5">
-                <Activity className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="font-mono text-[11px] tracking-widest text-steel-400 uppercase flex items-center gap-1.5">
+                <Activity className="w-3.5 h-3.5 text-gold-400" />
                 UPLINK_STATUS
               </span>
               <div className="flex items-center gap-2 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30">
@@ -96,26 +96,26 @@ export function SystemInfra() {
 
             <div className="space-y-4 my-4">
               <div>
-                <div className="flex justify-between font-mono text-xs text-slate-400 mb-1">
+                <div className="flex justify-between font-mono text-xs text-steel-400 mb-1">
                   <span>CPU LOAD</span>
-                  <span className="text-cyan-400 font-bold">{infra.cpuLoad}%</span>
+                  <span className="text-gold-400 font-bold">{infra.cpuLoad}%</span>
                 </div>
-                <div className="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-white/5">
+                <div className="w-full h-2 bg-steel-900 rounded-full overflow-hidden border border-white/5">
                   <div
-                    className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-gold-500 to-gold-300 transition-all duration-500"
                     style={{ width: `${infra.cpuLoad}%` }}
                   />
                 </div>
               </div>
 
               <div>
-                <div className="flex justify-between font-mono text-xs text-slate-400 mb-1">
+                <div className="flex justify-between font-mono text-xs text-steel-400 mb-1">
                   <span>MEMORY UTILIZATION</span>
-                  <span className="text-cyan-400 font-bold">{infra.memoryUsage}%</span>
+                  <span className="text-gold-400 font-bold">{infra.memoryUsage}%</span>
                 </div>
-                <div className="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-white/5">
+                <div className="w-full h-2 bg-steel-900 rounded-full overflow-hidden border border-white/5">
                   <div
-                    className="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-steel-500 to-steel-300 transition-all duration-500"
                     style={{ width: `${infra.memoryUsage}%` }}
                   />
                 </div>
@@ -123,22 +123,22 @@ export function SystemInfra() {
             </div>
 
             <div className="pt-4 border-t border-white/10 flex justify-between items-center font-mono text-xs">
-              <span className="text-slate-400">GLOBAL UPTIME</span>
+              <span className="text-steel-400">GLOBAL UPTIME</span>
               <span className="text-emerald-400 font-bold">{infra.uptime}%</span>
             </div>
           </motion.div>
 
           {/* Node 2: Global Clocks & Latencies */}
           <motion.div
-            className="rounded-2xl bg-slate-950 border border-white/10 p-6 flex flex-col justify-between scanline hover:border-cyan-500/40 transition-colors"
+            className="rounded-2xl bg-steel-950 border border-white/10 p-6 flex flex-col justify-between scanline hover:border-gold-400/40 transition-colors"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="mb-4">
-              <span className="font-mono text-[11px] tracking-widest text-slate-400 uppercase flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="font-mono text-[11px] tracking-widest text-steel-400 uppercase flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-gold-400" />
                 GLOBAL_EDGE_NODES
               </span>
             </div>
@@ -153,8 +153,8 @@ export function SystemInfra() {
                   key={node.loc}
                   className={`flex justify-between items-center px-4 py-2.5 rounded-xl font-mono text-xs border ${
                     node.active
-                      ? 'bg-cyan-950/40 border-cyan-500/40 text-cyan-300 shadow-[0_0_12px_rgba(255,62,62,0.15)]'
-                      : 'bg-slate-900/60 border-white/5 text-slate-400'
+                      ? 'bg-gold-400/10 border-gold-400/40 text-gold-300 shadow-[0_0_12px_rgba(255,62,62,0.15)]'
+                      : 'bg-steel-900/60 border-white/5 text-steel-400'
                   }`}
                 >
                   <div className="flex items-center gap-2">
@@ -162,7 +162,7 @@ export function SystemInfra() {
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="text-white">{node.time}</span>
-                    <span className="text-[10px] text-cyan-400 font-bold px-1.5 py-0.5 rounded bg-cyan-950 border border-cyan-500/30">
+                    <span className="text-[10px] text-gold-400 font-bold px-1.5 py-0.5 rounded bg-gold-400/10 border border-gold-400/30">
                       {node.ping}
                     </span>
                   </div>
@@ -171,22 +171,22 @@ export function SystemInfra() {
             </div>
 
             <div className="pt-4 border-t border-white/10 flex justify-between items-center font-mono text-xs">
-              <span className="text-slate-400">ROUTING PROTOCOL</span>
-              <span className="text-cyan-400 font-bold">ANYCAST v6</span>
+              <span className="text-steel-400">ROUTING PROTOCOL</span>
+              <span className="text-gold-400 font-bold">ANYCAST v6</span>
             </div>
           </motion.div>
 
           {/* Node 3: Core Technology Manifest */}
           <motion.div
-            className="rounded-2xl bg-slate-950 border border-white/10 p-6 flex flex-col justify-between scanline hover:border-cyan-500/40 transition-colors"
+            className="rounded-2xl bg-steel-950 border border-white/10 p-6 flex flex-col justify-between scanline hover:border-gold-400/40 transition-colors"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="mb-4">
-              <span className="font-mono text-[11px] tracking-widest text-slate-400 uppercase flex items-center gap-1.5">
-                <Cpu className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="font-mono text-[11px] tracking-widest text-steel-400 uppercase flex items-center gap-1.5">
+                <Cpu className="w-3.5 h-3.5 text-gold-400" />
                 CORE_TECHNOLOGY_MANIFEST
               </span>
             </div>
@@ -203,11 +203,11 @@ export function SystemInfra() {
               ].map((Tech, i) => (
                 <div
                   key={i}
-                  className="p-3 rounded-xl bg-slate-900/80 border border-white/10 flex flex-col items-center justify-center gap-1 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 transition-all duration-300 group"
+                  className="p-3 rounded-xl bg-steel-900/80 border border-white/10 flex flex-col items-center justify-center gap-1 text-steel-300 hover:text-gold-400 hover:border-gold-400/40 transition-all duration-300 group"
                   title={Tech.label}
                 >
                   <Tech.icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                  <span className="text-[9px] font-mono text-slate-400 truncate w-full text-center">
+                  <span className="text-[9px] font-mono text-steel-400 truncate w-full text-center">
                     {Tech.label}
                   </span>
                 </div>
@@ -215,7 +215,7 @@ export function SystemInfra() {
             </div>
 
             <div className="pt-4 border-t border-white/10 flex justify-between items-center font-mono text-xs">
-              <span className="text-slate-400 flex items-center gap-1">
+              <span className="text-steel-400 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> SECURITY STATUS
               </span>
               <span className="text-emerald-400 font-bold">ENCRYPTED</span>
