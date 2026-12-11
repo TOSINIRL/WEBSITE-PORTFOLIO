@@ -109,7 +109,7 @@ export function Work() {
               DEPLOYED ECOSYSTEMS
             </h2>
             <p className="text-steel-400 text-base md:text-lg font-light leading-relaxed">
-              Curated selection of high-fidelity digital platforms, autonomous AI agent pipelines, and interactive cybernetic web systems.
+              A short list of websites I designed and built. Each card opens the full story, and a live link is on the card where one exists.
             </p>
           </div>
 

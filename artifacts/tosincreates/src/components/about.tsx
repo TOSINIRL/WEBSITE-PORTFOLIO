@@ -3,13 +3,13 @@ import { motion } from 'framer-motion';
 import { HudTag } from '@/components/hud-frame';
 
 const LOG_LINES = [
-  '> Initiating agentic sequence...',
-  '> Scanning for luxury assets...',
-  '> Loading design matrix...',
-  '> AI context: ACTIVE',
-  '> Premium output: ENABLED',
-  '> Deploying next-gen stack...',
-  '> System ready. All nodes online.',
+  '> Reading the project files...',
+  '> Building layouts by hand...',
+  '> React, TypeScript, Tailwind CSS...',
+  '> Testing on a phone...',
+  '> Deploying the site...',
+  '> Checking every link...',
+  '> Done. Three projects are live.',
 ];
 
 export function About() {
@@ -54,7 +54,7 @@ export function About() {
             <div className="flex-1 flex flex-col justify-center">
               <div className="flex items-center gap-4 mb-8">
                 <span className="font-mono text-xs font-bold tracking-[0.2em] text-primary bg-primary/10 border border-primary/20 px-4 py-1.5 rounded-full uppercase">
-                  Current Mission
+                  About me
                 </span>
                 <div className="flex-1 h-px bg-white/10" />
               </div>
@@ -69,8 +69,8 @@ export function About() {
             
             <div className="flex-1 flex items-center">
               <p className="text-white/60 text-lg leading-relaxed font-light">
-                Transitioning from traditional development to orchestrating advanced <strong className="text-white font-medium">agentic AI systems</strong>. 
-                Delivering elite digital architecture that commands attention and performs with absolute certainty.
+                I build websites from scratch with <strong className="text-white font-medium">React, TypeScript and Tailwind CSS</strong>. 
+                I design the layout, write the code, test it on a phone, and ship it. The three sites in the work section are live examples.
               </p>
             </div>
           </div>
@@ -93,7 +93,7 @@ export function About() {
                 <div className="w-3 h-3 rounded-full bg-white/20" />
                 <div className="w-3 h-3 rounded-full bg-white/20" />
               </div>
-              <div className="font-mono text-xs text-white/50 tracking-widest ml-2">AGENTIC_LOG.EXE</div>
+              <div className="font-mono text-xs text-white/50 tracking-widest ml-2">BUILD_LOG.TXT</div>
             </div>
             <div className="p-6 font-mono text-sm text-primary/80 flex-1 overflow-auto bg-black/20" ref={termRef}>
               {lines.map((line, idx) => (
@@ -113,17 +113,17 @@ export function About() {
           >
             <div>
               <div className="mb-6">
-                <span className="font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">Intel Report</span>
+                <span className="font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">What I do</span>
               </div>
-              <h3 className="text-2xl text-white mb-4">Current Focus</h3>
+              <h3 className="text-2xl text-white mb-4">How I work</h3>
               <p className="text-white/50 leading-relaxed font-light">
-                Mastering Advanced Agentic Workflows & Multi-Agent Orchestration for 2026 Web Ecosystems.
+                One site at a time, from the first sketch to the live link. You get the design, the code and the deploy steps.
               </p>
             </div>
             
             <div className="mt-8 flex items-center gap-3 px-4 py-3 bg-white/5 border border-white/10 rounded-lg w-max font-mono text-xs tracking-widest text-[#00ff9d]">
               <div className="w-2 h-2 rounded-full bg-[#00ff9d] shadow-[0_0_8px_#00ff9d] animate-pulse" />
-              ACTIVE RESEARCH
+              OPEN TO WORK
             </div>
           </motion.div>
 

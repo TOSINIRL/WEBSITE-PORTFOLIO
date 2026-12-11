@@ -4,7 +4,7 @@ import { site } from '@/data/site';
 
 // Every ecosystem link goes somewhere real. No dead "#" links.
 const ECOSYSTEM = [
-  { label: 'Agentic Logs', href: '#about' },
+  { label: 'About', href: '#about' },
   { label: 'System Specs', href: '#infra' },
   { label: 'Selected Work', href: '#work' },
   { label: 'Direct Uplink', href: '#contact' },
@@ -52,7 +52,7 @@ export function Footer() {
               TOSIN<span className="text-primary">CREATES</span>
             </div>
             <p className="text-white/50 text-sm leading-relaxed max-w-sm font-light">
-              High-performance digital ecosystems forged at the intersection of cybernetic precision and bespoke design.
+              Websites built by hand with React, TypeScript and Tailwind CSS. Based in Toronto.
             </p>
           </div>
 

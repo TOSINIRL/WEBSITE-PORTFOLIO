@@ -1,4 +1,4 @@
-const ITEMS = ['GSAP', 'JAVASCRIPT', 'NEXT.JS', 'AGENTIC AI', 'UX DESIGN', 'LUXURY CODE'];
+const ITEMS = ['REACT', 'TYPESCRIPT', 'TAILWIND CSS', 'VITE', 'FRAMER MOTION', 'UX DESIGN'];
 
 export function Marquee() {
   const doubled = [...ITEMS, ...ITEMS, ...ITEMS];

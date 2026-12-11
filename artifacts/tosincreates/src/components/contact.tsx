@@ -79,7 +79,7 @@ export function Contact() {
           </h2>
 
           <p className="text-steel-400 text-center text-sm md:text-base max-w-xl mx-auto mb-10 font-sans">
-            Allocating encrypted bandwidth for high-impact creative engineering, brand collaborations, and autonomous AI systems.
+            Send a short note about what you want to build. I will answer the email you give me.
           </p>
 
           {/* Form */}
