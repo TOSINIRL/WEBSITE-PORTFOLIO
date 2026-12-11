@@ -1096,6 +1096,7 @@
   line-height: 0.94;
   letter-spacing: 0.015em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .gun-slip__sub {
@@ -1116,6 +1117,10 @@
   font-size: 20px;
 }
 
+.gun-slip.is-xlong .gun-slip__word {
+  font-size: 17px;
+}
+
 .gun-slip.is-placed {
   padding: 6px 9px;
   cursor: pointer;
@@ -1128,6 +1133,10 @@
 
 .gun-slip.is-placed.is-long .gun-slip__word {
   font-size: 12px;
+}
+
+.gun-slip.is-placed.is-xlong .gun-slip__word {
+  font-size: 10px;
 }
 
 .gun-slip.is-placed .gun-slip__sub {
@@ -1345,15 +1354,13 @@
     font-size: 10px;
   }
 
-  /* The detail card floats above the page on phones so it never covers slips. */
+  /* On phones the card sits under the tray, so it never covers slips. */
   .gun-detail {
     display: block;
-    position: fixed;
-    left: 14px;
-    right: 14px;
-    bottom: 14px;
+    position: static;
     width: auto;
-    z-index: 60;
+    margin: 18px 0 0;
+    z-index: 6;
   }
 }
 

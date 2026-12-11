@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { projects } from '@/data/projects';
 
 type SlipSize = 'big' | 'tag';
 
@@ -12,14 +13,16 @@ interface SlipDef {
   href?: string;
 }
 
-const PROJECTS: SlipDef[] = [
-  { kind: 'zenwood', size: 'big', word: 'Zenwood', sub: 'Project 01', kicker: 'PROJECT 01', detail: 'A keyboard portfolio you can click through.' },
-  { kind: 'depot', size: 'big', word: 'The depot', sub: 'Project 02', kicker: 'PROJECT 02', detail: 'A claw that lifts a container and unpacks my work.' },
-  { kind: 'shredder', size: 'big', word: 'Shredder', sub: 'Project 03', kicker: 'PROJECT 03', detail: 'Type a boring idea and watch it get shredded.' },
-  { kind: 'look-closer', size: 'big', word: 'Look closer', sub: 'Project 04', kicker: 'PROJECT 04', detail: 'A magnifying glass with four hidden secrets.' },
-  { kind: 'twelve-keys', size: 'big', word: '12 keys', sub: 'Project 05', kicker: 'PROJECT 05', detail: 'A candy keyboard where cards pop out of keys.' },
-  { kind: 'key-ball', size: 'big', word: 'Key ball', sub: 'Project 06', kicker: 'PROJECT 06', detail: 'A ball of keycaps that spells PORTFOLIO.' },
-];
+// The project slips read straight from the same data the work section uses.
+const PROJECTS: SlipDef[] = projects.map((project, index) => ({
+  kind: project.id,
+  size: 'big',
+  word: project.title,
+  sub: project.category,
+  kicker: `PROJECT ${String(index + 1).padStart(2, '0')}`,
+  detail: project.description,
+  href: project.link,
+}));
 
 const ABOUT: SlipDef[] = [
   { kind: 'tosin', size: 'big', word: 'Tosin', sub: 'Software developer', kicker: 'ABOUT', detail: 'A software developer with a curious mind.' },
@@ -203,9 +206,9 @@ export function GunStage() {
       const color = colorFor(def.kind);
       const el = document.createElement('div');
       el.className = `gun-slip gun-slip--${def.size}`;
-      if (def.size === 'big' && def.word.replace(/\s/g, '').length > 9) {
-        el.classList.add('is-long');
-      }
+      const compact = def.word.replace(/\s/g, '').length;
+      if (def.size === 'big' && compact > 9) el.classList.add('is-long');
+      if (def.size === 'big' && compact > 14) el.classList.add('is-xlong');
       el.style.background = color;
       el.style.color = LIGHT_PAPER.has(color) ? '#111118' : '#ffffff';
       el.style.width = `${FLY_W[def.size]}px`;
@@ -429,6 +432,22 @@ export function GunStage() {
     };
     engineRef.current = engine;
 
+    const groups: Record<string, SlipDef[]> = {
+      all: ALL,
+      work: PROJECTS,
+      about: ABOUT,
+      process: PROCESS,
+      contact: CONTACT,
+    };
+
+    const onBurst = (event: Event) => {
+      const group = (event as CustomEvent<{ group?: string }>).detail?.group ?? 'all';
+      const pool = groups[group] ?? ALL;
+      engine.burst(pool, pool.length, 90);
+      detailRef.current(pool[0]);
+    };
+    window.addEventListener('gun:burst', onBurst);
+
     const intro = setTimeout(() => {
       engine.burst(ALL, 20, 95);
       timers.delete(intro);
@@ -462,6 +481,7 @@ export function GunStage() {
       window.removeEventListener('resize', onResize);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('gun:burst', onBurst);
       engineRef.current = null;
     };
   }, []);

@@ -14,18 +14,22 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTo = (id: string) => {
+  const scrollTo = (id: string, group?: string) => {
     setMenuOpen(false);
+    // Ask the hero gun to spray this link's own group of slips.
+    if (group) {
+      window.dispatchEvent(new CustomEvent("gun:burst", { detail: { group } }));
+    }
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   const navItems = [
-    { label: "HOME", id: "hero" },
-    { label: "ABOUT", id: "about" },
-    { label: "WORK", id: "work" },
-    { label: "INFRA", id: "infra" },
-    { label: "CONTACT", id: "contact" },
+    { label: "HOME", id: "hero", group: "all" },
+    { label: "ABOUT", id: "about", group: "about" },
+    { label: "WORK", id: "work", group: "work" },
+    { label: "INFRA", id: "infra", group: "process" },
+    { label: "CONTACT", id: "contact", group: "contact" },
   ];
 
   return (
@@ -65,7 +69,7 @@ export function Navbar() {
                     href={`#${item.id}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      scrollTo(item.id);
+                      scrollTo(item.id, item.group);
                     }}
                     className="font-display text-xs tracking-[0.25em] text-white/60 hover:text-primary transition-colors uppercase py-2 border-b-2 border-transparent hover:border-primary"
                   >
@@ -127,7 +131,7 @@ export function Navbar() {
                   href={`#${item.id}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollTo(item.id);
+                    scrollTo(item.id, item.group);
                   }}
                   className="font-display text-4xl tracking-widest text-white/80 hover:text-primary transition-colors uppercase block"
                   style={{
