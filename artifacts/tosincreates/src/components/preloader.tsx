@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface Props {
   onComplete: () => void;
@@ -23,7 +23,7 @@ export function Preloader({ onComplete }: Props) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -37,23 +37,33 @@ export function Preloader({ onComplete }: Props) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener("resize", resize);
 
     const makeSprite = (color: string) => {
       const size = 48;
-      const c = document.createElement('canvas');
+      const c = document.createElement("canvas");
       c.width = c.height = size;
-      const g = c.getContext('2d')!;
-      const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      const g = c.getContext("2d")!;
+      const grad = g.createRadialGradient(
+        size / 2,
+        size / 2,
+        0,
+        size / 2,
+        size / 2,
+        size / 2,
+      );
       grad.addColorStop(0, color);
       grad.addColorStop(0.25, color);
-      grad.addColorStop(0.45, 'rgba(255,62,62,0.35)');
-      grad.addColorStop(1, 'rgba(255,62,62,0)');
+      grad.addColorStop(0.45, "rgba(255,62,62,0.35)");
+      grad.addColorStop(1, "rgba(255,62,62,0)");
       g.fillStyle = grad;
       g.fillRect(0, 0, size, size);
       return c;
     };
-    const sprites = { red: makeSprite('#ff3e3e'), white: makeSprite('#ffffff') };
+    const sprites = {
+      red: makeSprite("#ff3e3e"),
+      white: makeSprite("#ffffff"),
+    };
 
     const particles = Array.from({ length: 24 }, () => ({
       x: Math.random() * width,
@@ -92,7 +102,7 @@ export function Preloader({ onComplete }: Props) {
     rafId = requestAnimationFrame(render);
 
     return () => {
-      window.removeEventListener('resize', resize);
+      window.removeEventListener("resize", resize);
       cancelAnimationFrame(rafId);
     };
   }, []);
@@ -159,19 +169,19 @@ export function Preloader({ onComplete }: Props) {
 
   // Keep the status text in sync with the loading progress.
   const getStatusText = () => {
-    if (count === 100) return 'SYSTEM ONLINE';
-    if (count >= 85) return 'FINALIZING EXPERIENCE';
-    if (count >= 50) return 'LOADING ASSETS';
-    return 'INITIALIZING PORTFOLIO';
+    if (count === 100) return "SYSTEM ONLINE";
+    if (count >= 85) return "FINALIZING EXPERIENCE";
+    if (count >= 50) return "LOADING ASSETS";
+    return "INITIALIZING PORTFOLIO";
   };
 
   // Determine shake intensity class based on count
   const getIntensityClass = () => {
-    if (count === 100) return 'mob-intensity-critical';
-    if (count >= 85) return 'mob-intensity-critical';
-    if (count >= 65) return 'mob-intensity-high';
-    if (count >= 40) return 'mob-intensity-mid';
-    return '';
+    if (count === 100) return "mob-intensity-critical";
+    if (count >= 85) return "mob-intensity-critical";
+    if (count >= 65) return "mob-intensity-high";
+    if (count >= 40) return "mob-intensity-mid";
+    return "";
   };
 
   return (
@@ -187,27 +197,20 @@ export function Preloader({ onComplete }: Props) {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className={`fixed inset-0 bg-[#0c0202] z-[9999] flex flex-col items-center justify-center overflow-hidden select-none ${getIntensityClass()}`}
         >
-          <img
-            src={`${import.meta.env.BASE_URL}loading.gif`}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 z-0 h-full w-full object-cover object-center"
-            fetchPriority="high"
-            style={{
-              filter: 'grayscale(1) sepia(1) saturate(5) hue-rotate(315deg) brightness(0.72)',
-            }}
-          />
           <div
             aria-hidden="true"
             className="absolute inset-0 z-[1] pointer-events-none"
             style={{
               background:
-                'linear-gradient(180deg, rgba(5, 6, 10, 0.46) 0%, rgba(5, 6, 10, 0.72) 100%)',
+                "linear-gradient(180deg, rgba(5, 6, 10, 0.46) 0%, rgba(5, 6, 10, 0.72) 100%)",
             }}
           />
 
           {/* Canvas for psychic energy particles */}
-          <canvas ref={canvasRef} className="absolute inset-0 z-[1] pointer-events-none" />
+          <canvas
+            ref={canvasRef}
+            className="absolute inset-0 z-[1] pointer-events-none"
+          />
 
           {/* Dynamic Shigeo Psychic Aura */}
           <div ref={auraRef} className="shigeo-aura" style={{ opacity: 0.2 }} />
@@ -216,7 +219,7 @@ export function Preloader({ onComplete }: Props) {
           {count > 80 && (
             <motion.div
               animate={{ opacity: [0.1, 0.4, 0.1, 0.5, 0.1] }}
-              transition={{ repeat: Infinity, duration: 0.24, ease: 'linear' }}
+              transition={{ repeat: Infinity, duration: 0.24, ease: "linear" }}
               className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.25)_0%,transparent_60%)] pointer-events-none z-[2] will-change-[opacity]"
             />
           )}
@@ -226,24 +229,27 @@ export function Preloader({ onComplete }: Props) {
             <motion.div
               initial={{ scale: 0.2, opacity: 1 }}
               animate={{ scale: 3.5, opacity: 0 }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
               className="absolute z-[10] w-[500px] h-[500px] rounded-full border-4 border-[#ff3e3e] shadow-[0_0_100px_#ff3e3e] pointer-events-none"
             />
           )}
 
           {/* Portfolio loading interface */}
           <div className="mob-container relative z-10 flex flex-col items-center justify-center">
-            
             {/* Percentage Counter */}
             <div className="mob-counter flex items-baseline justify-center">
               <span
                 className={`font-display ${
-                  count === 100 ? 'text-white drop-shadow-[0_0_80px_#ff3e3e]' : 'text-[#ff3e3e]'
+                  count === 100
+                    ? "text-white drop-shadow-[0_0_80px_#ff3e3e]"
+                    : "text-[#ff3e3e]"
                 }`}
               >
-                {String(count).padStart(2, '0')}
+                {String(count).padStart(2, "0")}
               </span>
-              <span className="mob-percent text-[#ff3e3e] font-display ml-2">%</span>
+              <span className="mob-percent text-[#ff3e3e] font-display ml-2">
+                %
+              </span>
             </div>
 
             {/* Status Line with Pulsing Red Indicator */}
@@ -251,7 +257,6 @@ export function Preloader({ onComplete }: Props) {
               <div className="status-pulse" />
               <span>{getStatusText()}</span>
             </div>
-
           </div>
         </motion.div>
       )}
