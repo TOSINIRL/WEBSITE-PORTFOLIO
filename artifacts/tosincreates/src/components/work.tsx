@@ -1,13 +1,6 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ExternalLink,
-  MoveHorizontal,
-  Search,
-  Sparkles,
-} from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ExternalLink, LayoutGrid, Search, Sparkles } from 'lucide-react';
 import { ProjectModal } from './project-modal';
 import { soundEngine } from '@/lib/audio';
 
@@ -66,10 +59,6 @@ export function Work() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeProjectModal, setActiveProjectModal] = useState<Project | null>(null);
-  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
-  const [exitDirection, setExitDirection] = useState(-1);
-  const wasDraggedRef = useRef(false);
-  const dragClickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const projects: Project[] = FALLBACK_PROJECTS;
 
@@ -85,28 +74,6 @@ export function Work() {
       project.tags.some((tag) => tag.toLowerCase().includes(query));
     return matchesCategory && matchesSearch;
   });
-  const activeIndex = filteredProjects.length
-    ? activeProjectIndex % filteredProjects.length
-    : 0;
-  const activeProject = filteredProjects[activeIndex];
-
-  const shuffleProjects = (direction: -1 | 1) => {
-    if (filteredProjects.length < 2) return;
-    setExitDirection(direction === 1 ? -1 : 1);
-    setActiveProjectIndex((current) =>
-      (current + direction + filteredProjects.length) % filteredProjects.length,
-    );
-  };
-
-  const handleSwipeEnd = (
-    offsetX: number,
-    velocityX: number,
-  ) => {
-    if (Math.abs(offsetX) < 90 && Math.abs(velocityX) < 500) return;
-    const direction =
-      Math.abs(offsetX) >= 90 ? (offsetX < 0 ? 1 : -1) : velocityX < 0 ? 1 : -1;
-    shuffleProjects(direction);
-  };
 
   const handleCardClick = (project: Project) => {
     soundEngine.playClick();
@@ -153,201 +120,96 @@ export function Work() {
             />
           </div>
           <div className="flex items-center gap-2 text-[10px] font-mono font-bold tracking-[0.2em] text-slate-500 uppercase">
-            <MoveHorizontal className="h-4 w-4 text-primary" aria-hidden="true" />
-            Swipe left or right to shuffle
+            <LayoutGrid className="h-4 w-4 text-primary" aria-hidden="true" />
+            Click a card for full details
           </div>
         </div>
 
-        {/* Swipeable project deck */}
+        {/* Project grid */}
         {filteredProjects.length === 0 ? (
           <div className="text-center py-16 text-slate-500 font-mono text-sm">
             NO_PROJECTS_FOUND_MATCHING_FILTER
           </div>
         ) : (
-          <div className="relative mx-auto max-w-xl px-0 pb-8">
-            {filteredProjects.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  aria-label="Previous project"
-                  onClick={() => {
-                    soundEngine.playClick();
-                    shuffleProjects(-1);
-                  }}
-                  className="absolute left-2 top-[42%] z-30 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-slate-950/90 text-white shadow-lg transition hover:scale-110 hover:border-primary hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:left-0"
-                >
-                  <ArrowLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next project"
-                  onClick={() => {
-                    soundEngine.playClick();
-                    shuffleProjects(1);
-                  }}
-                  className="absolute right-2 top-[42%] z-30 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-slate-950/90 text-white shadow-lg transition hover:scale-110 hover:border-primary hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:right-0"
-                >
-                  <ArrowRight className="h-5 w-5" />
-                </button>
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-[15%] inset-y-0 translate-y-4 rounded-2xl border border-white/10 bg-slate-900/80"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-[12%] inset-y-0 translate-y-2 rounded-2xl border border-white/10 bg-slate-950/90"
-                />
-              </>
-            )}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open details for ${project.title}`}
+                onClick={() => handleCardClick(project)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    handleCardClick(project);
+                  }
+                }}
+                onMouseEnter={() => soundEngine.playHover()}
+                className="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-slate-950/90 shadow-[0_20px_70px_rgba(0,0,0,0.5)] outline-none focus-visible:ring-2 focus-visible:ring-primary scanline"
+              >
+                {/* Portrait project cover */}
+                <div className="absolute inset-0 overflow-hidden bg-slate-900">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+                </div>
 
-            <div
-              role="region"
-              aria-roledescription="card carousel"
-              aria-label="Projects. Drag a card left or right to browse."
-              tabIndex={0}
-              onKeyDown={(event) => {
-                if (event.key === 'ArrowLeft') {
-                  event.preventDefault();
-                  shuffleProjects(-1);
-                } else if (event.key === 'ArrowRight') {
-                  event.preventDefault();
-                  shuffleProjects(1);
-                }
-              }}
-              className="relative z-10 mx-auto w-full max-w-md rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <p className="sr-only" aria-live="polite">
-                Project {activeIndex + 1} of {filteredProjects.length}: {activeProject.title}
-              </p>
-              <AnimatePresence initial={false} mode="wait" custom={exitDirection}>
-                <motion.div
-                  key={activeProject.id}
-                  custom={exitDirection}
-                  variants={{
-                    enter: (direction: number) => ({
-                      x: direction * -64,
-                      y: 14,
-                      rotate: direction * -8,
-                      scale: 0.94,
-                      opacity: 0.65,
-                    }),
-                    exit: (direction: number) => ({
-                      x: direction * 900,
-                      rotate: direction * 28,
-                      scale: 0.86,
-                      opacity: 0,
-                      transition: { duration: 0.38, ease: [0.32, 0.72, 0, 1] },
-                    }),
-                  }}
-                  initial="enter"
-                  animate={{
-                    x: 0,
-                    y: 0,
-                    rotate: 0,
-                    scale: 1,
-                    opacity: 1,
-                    transition: {
-                      type: 'spring',
-                      stiffness: 280,
-                      damping: 24,
-                      mass: 0.8,
-                    },
-                  }}
-                  exit="exit"
-                  drag={filteredProjects.length > 1 ? 'x' : false}
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.75}
-                  dragTransition={{ bounceStiffness: 500, bounceDamping: 20 }}
-                  whileDrag={{ rotate: 4, scale: 1.02, cursor: 'grabbing' }}
-                  onDragStart={() => {
-                    wasDraggedRef.current = true;
-                  }}
-                  onDragEnd={(_, info) => {
-                    handleSwipeEnd(info.offset.x, info.velocity.x);
-                    dragClickTimeoutRef.current = setTimeout(() => {
-                      wasDraggedRef.current = false;
-                    }, 150);
-                  }}
-                  onClick={() => {
-                    if (wasDraggedRef.current) {
-                      wasDraggedRef.current = false;
-                      if (dragClickTimeoutRef.current) {
-                        clearTimeout(dragClickTimeoutRef.current);
-                      }
-                      return;
-                    }
-                    handleCardClick(activeProject);
-                  }}
-                  onMouseEnter={() => soundEngine.playHover()}
-                  className="group relative aspect-[4/5] touch-pan-y cursor-grab select-none overflow-hidden rounded-2xl border border-white/10 bg-slate-950/90 shadow-[0_20px_70px_rgba(0,0,0,0.5)] active:cursor-grabbing scanline"
-                >
-                    {/* Portrait project cover */}
-                    <div className="absolute inset-0 overflow-hidden bg-slate-900">
-                      <img
-                        src={activeProject.image}
-                        alt={activeProject.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
-                    </div>
+                <div className="absolute left-3 right-3 top-3 flex items-center justify-between">
+                  <span className="rounded border border-cyan-500/40 bg-slate-900/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-300 backdrop-blur">
+                    {project.category}
+                  </span>
+                  {project.featured && (
+                    <span className="rounded bg-red-500/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white shadow-[0_0_10px_rgba(239,68,68,0.5)]">
+                      FEATURED
+                    </span>
+                  )}
+                </div>
 
-                    <div className="absolute left-3 right-3 top-3 flex items-center justify-between">
-                      <span className="rounded border border-cyan-500/40 bg-slate-900/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-300 backdrop-blur">
-                        {activeProject.category}
-                      </span>
-                      {activeProject.featured && (
-                        <span className="rounded bg-red-500/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white shadow-[0_0_10px_rgba(239,68,68,0.5)]">
-                          FEATURED
-                        </span>
-                      )}
-                    </div>
+                {/* Project details overlaid to preserve the portrait card shape */}
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                  <div>
+                    <h3 className="text-2xl font-display text-white group-hover:text-cyan-300 transition-colors uppercase mb-2">
+                      {project.title}
+                    </h3>
+                    <p className="text-slate-400 text-sm font-sans line-clamp-2 leading-relaxed mb-6">
+                      {project.description}
+                    </p>
+                  </div>
 
-                    {/* Project details overlaid to preserve the portrait card shape */}
-                    <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                      <div>
-                        <h3 className="text-2xl font-display text-white group-hover:text-cyan-300 transition-colors uppercase mb-2">
-                          {activeProject.title}
-                        </h3>
-                        <p className="text-slate-400 text-sm font-sans line-clamp-2 leading-relaxed mb-6">
-                          {activeProject.description}
-                        </p>
-                      </div>
-
-                      <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-                        <div className="flex flex-wrap gap-1.5">
-                          {activeProject.tags.slice(0, 3).map((tag) => (
-                            <span
-                              key={tag}
-                              className="font-mono text-[10px] tracking-wider px-2 py-0.5 bg-slate-900 border border-white/10 text-slate-400 rounded"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                        <a
-                          href={activeProject.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 font-bold group-hover:translate-x-1 transition-transform"
+                  <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="font-mono text-[10px] tracking-wider px-2 py-0.5 bg-slate-900 border border-white/10 text-slate-400 rounded"
                         >
-                          Visit Site <ExternalLink size={13} />
-                        </a>
-                      </div>
+                          {tag}
+                        </span>
+                      ))}
                     </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-            <div className="relative z-10 mt-4 flex justify-center gap-1.5" aria-hidden="true">
-              {filteredProjects.map((project, index) => (
-                <span
-                  key={project.id}
-                  className={`h-1 rounded-full transition-all duration-300 ${
-                    index === activeIndex ? 'w-7 bg-primary' : 'w-1.5 bg-white/25'
-                  }`}
-                />
-              ))}
-            </div>
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 font-bold group-hover:translate-x-1 transition-transform"
+                      >
+                        Visit Site <ExternalLink size={13} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         )}
       </div>
