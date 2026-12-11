@@ -686,3 +686,672 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
+
+/* ============================================================
+   GUN STAGE: paper-slip hero in the site palette
+   ============================================================ */
+.gun-stage {
+  position: relative;
+  padding: 104px 0 56px;
+  overflow: hidden;
+  background: #05060a;
+}
+
+.gun-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(760px 520px at 74% 42%, rgba(240, 192, 74, 0.09), transparent 70%),
+    radial-gradient(620px 460px at 12% 78%, rgba(255, 62, 62, 0.1), transparent 72%);
+  pointer-events: none;
+}
+
+.gun-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  gap: 40px;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 28px;
+  min-height: calc(100dvh - 104px);
+}
+
+.gun-left {
+  min-width: 0;
+}
+
+.gun-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 18px;
+}
+
+.gun-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3e3e;
+  box-shadow: 0 0 12px rgba(255, 62, 62, 0.9);
+}
+
+.gun-h1 {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #ffffff;
+  margin: 0 0 16px;
+  max-width: 20ch;
+}
+
+.gun-h1 em {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #f0c04a;
+}
+
+.gun-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.58);
+  max-width: 40ch;
+  margin: 0 0 24px;
+}
+
+.gun-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.gun-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform 130ms cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 130ms ease;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.gun-key--spray {
+  background: #111118;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #2a2a34, inset 0 0 0 1px rgba(240, 192, 74, 0.35);
+}
+
+.gun-key--clean {
+  background: #ffffff;
+  color: #111118;
+  box-shadow: 0 4px 0 #c9c9d1;
+}
+
+.gun-key:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.gun-key:focus-visible {
+  outline: 2px solid #f0c04a;
+  outline-offset: 3px;
+}
+
+.gun-key__legend {
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+.gun-counter {
+  margin-left: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.gun-counter b {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: #f0c04a;
+  margin-right: 6px;
+}
+
+.gun-tray {
+  position: relative;
+  margin-top: 26px;
+  min-height: 190px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  transition: min-height 220ms ease;
+}
+
+.gun-tray__label {
+  position: absolute;
+  top: 11px;
+  left: 13px;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.gun-readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(240, 192, 74, 0.5);
+}
+
+.gun-right {
+  position: relative;
+  min-height: 430px;
+}
+
+.arc-reactor {
+  position: absolute;
+  left: 58%;
+  top: 46%;
+  width: min(94%, 470px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(240, 192, 74, 0.22);
+  box-shadow:
+    inset 0 0 90px rgba(240, 192, 74, 0.12),
+    0 0 60px rgba(240, 192, 74, 0.06);
+  animation: gunSpin 44s linear infinite;
+  pointer-events: none;
+}
+
+.arc-reactor::before {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 192, 74, 0.3);
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(240, 192, 74, 0.45) 0deg 1.2deg,
+    transparent 1.2deg 12deg
+  );
+  mask: radial-gradient(circle, transparent 66%, #000 67%);
+  -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%);
+}
+
+.arc-reactor::after {
+  content: '';
+  position: absolute;
+  inset: 44%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #f0c04a 42%, rgba(240, 192, 74, 0) 72%);
+  opacity: 0.5;
+}
+
+.arc-reactor__core {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@keyframes gunSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.gun-rot {
+  position: absolute;
+  left: 44%;
+  top: 50%;
+  width: min(100%, 640px);
+  transform: translate(-50%, -50%) rotate(-16deg);
+  transform-origin: 62% 42%;
+  cursor: grab;
+  filter: drop-shadow(0 34px 44px rgba(0, 0, 0, 0.55));
+  animation: gunBob 5.2s ease-in-out infinite;
+}
+
+.gun-rot.is-firing {
+  animation: gunKick 150ms ease-out;
+}
+
+.gun-rot.is-holding {
+  cursor: grabbing;
+}
+
+.gun-body svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gun-trigger {
+  transform-origin: 424px 330px;
+  transition: transform 90ms ease;
+}
+
+.gun-rot.is-firing .gun-trigger {
+  transform: rotate(14deg);
+}
+
+@keyframes gunBob {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(-16deg) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(-16deg) translateY(-10px);
+  }
+}
+
+@keyframes gunKick {
+  0% {
+    transform: translate(-50%, -50%) rotate(-16deg);
+  }
+  22% {
+    transform: translate(calc(-50% + 16px), calc(-50% + 10px)) rotate(-12deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-16deg);
+  }
+}
+
+.gun-flash {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.gun-flash::before,
+.gun-flash::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+}
+
+.gun-flash::before {
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(circle, #ffffff 0%, #f0c04a 45%, rgba(240, 192, 74, 0) 72%);
+}
+
+.gun-flash::after {
+  width: 240px;
+  height: 240px;
+  border: 2px solid rgba(240, 192, 74, 0.85);
+}
+
+.gun-flash.is-flash::before {
+  animation: gunMuzzle 200ms ease-out;
+}
+
+.gun-flash.is-flash::after {
+  animation: gunShock 430ms ease-out;
+}
+
+@keyframes gunMuzzle {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes gunShock {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.gun-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gun-slip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  overflow: hidden;
+  pointer-events: auto;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.gun-slip__word {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 27px;
+  line-height: 0.94;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.gun-slip__sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.gun-slip--tag .gun-slip__word {
+  font-size: 21px;
+  letter-spacing: 0.06em;
+}
+
+.gun-slip.is-long .gun-slip__word {
+  font-size: 20px;
+}
+
+.gun-slip.is-placed {
+  padding: 6px 9px;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 160ms ease;
+}
+
+.gun-slip.is-placed .gun-slip__word {
+  font-size: 15px;
+}
+
+.gun-slip.is-placed.is-long .gun-slip__word {
+  font-size: 12px;
+}
+
+.gun-slip.is-placed .gun-slip__sub {
+  font-size: 7px;
+  letter-spacing: 0.12em;
+}
+
+.gun-slip.is-placed:hover,
+.gun-slip.is-placed:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5);
+  outline: none;
+}
+
+.gun-slip.is-leaving {
+  animation: gunFade 260ms ease-out forwards;
+}
+
+.gun-slip.is-merged {
+  animation: gunMerge 260ms ease-out forwards;
+  pointer-events: none;
+}
+
+.gun-slip.is-hop {
+  animation: gunHop 380ms ease-out;
+}
+
+@keyframes gunFade {
+  to {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+@keyframes gunMerge {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes gunHop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-11px);
+  }
+}
+
+.gun-detail {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 8;
+  width: 302px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(12, 12, 16, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.gun-detail.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.gun-detail__kicker {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #f0c04a;
+  margin-bottom: 10px;
+}
+
+.gun-detail__title {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.gun-detail__text {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 6px;
+}
+
+.gun-detail__text--muted {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 12px;
+}
+
+.gun-detail__link {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f0c04a;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(240, 192, 74, 0.45);
+}
+
+.gun-detail__link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .gun-inner {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    min-height: 0;
+    padding-top: 16px;
+  }
+
+  /* Flatten the left column so the gun can sit between the buttons and the tray. */
+  .gun-left {
+    display: contents;
+  }
+
+  .gun-label { order: 1; }
+  .gun-h1 { order: 2; }
+  .gun-sub { order: 3; }
+  .gun-actions { order: 4; }
+
+  .gun-right {
+    order: 5;
+    min-height: 340px;
+  }
+
+  .gun-tray {
+    order: 6;
+  }
+
+  .gun-readout {
+    order: 7;
+  }
+
+  .gun-rot {
+    left: 50%;
+    width: min(100%, 520px);
+  }
+
+  .arc-reactor {
+    left: 50%;
+    width: min(88%, 360px);
+  }
+
+  .gun-detail {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .gun-stage {
+    padding: 92px 0 40px;
+  }
+
+  .gun-inner {
+    padding: 0 18px;
+  }
+
+  .gun-h1 {
+    max-width: none;
+  }
+
+  .gun-key {
+    height: 44px;
+    font-size: 13px;
+    padding: 0 15px;
+  }
+
+  .gun-right {
+    min-height: 268px;
+  }
+
+  .gun-rot {
+    width: 100%;
+    left: 50%;
+  }
+
+  .arc-reactor {
+    width: 82%;
+  }
+
+  .gun-tray {
+    margin-top: 20px;
+  }
+
+  .gun-slip.is-placed .gun-slip__word {
+    font-size: 13px;
+  }
+
+  .gun-slip.is-placed.is-long .gun-slip__word {
+    font-size: 10px;
+  }
+
+  /* The detail card floats above the page on phones so it never covers slips. */
+  .gun-detail {
+    display: block;
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    width: auto;
+    z-index: 60;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gun-rot,
+  .arc-reactor {
+    animation: none;
+  }
+
+  .gun-slip {
+    transition: none;
+  }
+}
