@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaDiscord, FaYoutube } from 'react-icons/fa';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { soundEngine } from '@/lib/audio';
+import { site } from '@/data/site';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -46,7 +47,11 @@ export function Contact() {
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch {
       setStatus('error');
-      setResponseMsg('Transmission failed. Please try again in a moment.');
+      setResponseMsg(
+        site.contactEmail
+          ? `Transmission failed. Please try again, or email ${site.contactEmail}.`
+          : 'Transmission failed. Please try again in a moment.',
+      );
     }
   };
 
@@ -167,6 +172,18 @@ export function Contact() {
                 </>
               )}
             </button>
+
+            {site.contactEmail && (
+              <p className="text-center font-mono text-xs text-slate-500">
+                Or email directly:{' '}
+                <a
+                  href={`mailto:${site.contactEmail}`}
+                  className="text-cyan-400 hover:underline"
+                >
+                  {site.contactEmail}
+                </a>
+              </p>
+            )}
           </form>
 
           {/* Social Buttons */}

@@ -19,9 +19,21 @@ const statusFor = (p: number) =>
         ? "LOADING ASSETS"
         : "INITIALIZING PORTFOLIO";
 
+const SPLASH_KEY = 'tos-splash-shown';
+
+// The splash is a first impression, not a toll gate. Returning visitors in the
+// same tab skip it.
+const shouldShowSplash = () => {
+  try {
+    return sessionStorage.getItem(SPLASH_KEY) !== '1';
+  } catch {
+    return true;
+  }
+};
+
 export function Preloader({ onComplete }: Props) {
   const [level, setLevel] = useState(0);
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(shouldShowSplash);
   const [isExploding, setIsExploding] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
@@ -32,11 +44,25 @@ export function Preloader({ onComplete }: Props) {
     onCompleteRef.current = onComplete;
   }, [onComplete]);
 
+  // Remember the splash for this tab, and finish at once when it is skipped.
+  useEffect(() => {
+    if (!visible) {
+      onCompleteRef.current();
+      return;
+    }
+    try {
+      sessionStorage.setItem(SPLASH_KEY, '1');
+    } catch {
+      // Private mode can block storage; the splash then shows every time.
+    }
+  }, [visible]);
+
   const progressRef = useRef(0);
   const auraRef = useRef<HTMLDivElement>(null);
 
   // Particle canvas: runs once, reads progress from a ref, and uses pre-rendered glow sprites
   useEffect(() => {
+    if (!visible) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -125,6 +151,7 @@ export function Preloader({ onComplete }: Props) {
 
   // Time-based counter: smooth at any frame rate, steady at first and surging toward 100%
   useEffect(() => {
+    if (!visible) return;
     const DURATION = 1000;
     const START_DELAY = 100;
     let rafId = 0;

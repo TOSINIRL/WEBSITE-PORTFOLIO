@@ -3,56 +3,9 @@ import { motion } from 'framer-motion';
 import { ExternalLink, LayoutGrid, Search, Sparkles } from 'lucide-react';
 import { ProjectModal } from './project-modal';
 import { soundEngine } from '@/lib/audio';
+import { projects, type Project } from '@/data/projects';
 
-export interface Project {
-  id: string;
-  title: string;
-  subtitle?: string;
-  category: string;
-  description: string;
-  detailedOverview?: string;
-  image: string;
-  tags: string[];
-  link?: string;
-  github?: string;
-  featured?: boolean;
-  stats?: Record<string, string>;
-}
-
-const FALLBACK_PROJECTS: Project[] = [
-  {
-    id: "beautyybyykiki",
-    title: "BeautyybyyKiKi",
-    subtitle: "Luxury Hair Studio Website",
-    category: "Brand & UI",
-    description: "High-fashion website for a professional hair styling brand, with a matte gold and deep black design system, service showcase and booking-ready layout.",
-    detailedOverview: "A premium brand site for a Black-owned hair studio featuring glassmorphism buttons and cards, scroll-triggered reveal animations, a high-resolution braids, twists and locs service gallery, and an email confirmation template. Built with vanilla HTML, CSS and JavaScript and fully responsive.",
-    image: "/projects/beautyybyykiki-cover.jpg",
-    tags: ["Responsive"],
-    link: "https://beautyybyykiki.com",
-    github: "https://github.com/TOSINIRL/BEAUTYBYKIKI",
-    stats: {
-      "Stack": "Vanilla JS",
-      "Hosting": "Netlify"
-    }
-  },
-  {
-    id: "pure-heart-studios",
-    title: "Pure Heart Studios",
-    subtitle: "Premium Hair Care & Styling",
-    category: "Brand & UI",
-    description: "Clean, conversion-focused website for a braiding and locs studio, with a service menu, stylist profile and image gallery.",
-    detailedOverview: "A responsive studio website presenting braids, twists and starter locs services with a stylist profile, photo gallery and a streamlined booking flow. Built with HTML, CSS and JavaScript and deployed on Netlify.",
-    image: "/projects/pure-heart-studios-cover.jpg",
-    tags: ["Responsive"],
-    link: "https://pureheartedstudios.netlify.app",
-    github: "https://github.com/TOSINIRL/PUREHEARTSTUDIOS",
-    stats: {
-      "Stack": "Vanilla JS",
-      "Hosting": "Netlify"
-    }
-  }
-];
+export type { Project } from '@/data/projects';
 
 
 const TILT_DEGREES = 9;
@@ -118,8 +71,6 @@ function TiltCard({ children }: { children: ReactNode }) {
 export function Work() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeProjectModal, setActiveProjectModal] = useState<Project | null>(null);
-
-  const projects: Project[] = FALLBACK_PROJECTS;
 
   const filteredProjects = projects.filter((project) => {
     const query = searchQuery.toLowerCase().trim();
@@ -195,19 +146,17 @@ export function Work() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                role="button"
-                tabIndex={0}
-                aria-label={`Open details for ${project.title}`}
-                onClick={() => handleCardClick(project)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    handleCardClick(project);
-                  }
-                }}
+                data-card
                 onMouseEnter={() => soundEngine.playHover()}
-                className="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-slate-950/90 shadow-[0_20px_70px_rgba(0,0,0,0.5)] outline-none focus-visible:ring-2 focus-visible:ring-primary scanline"
+                className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-slate-950/90 shadow-[0_20px_70px_rgba(0,0,0,0.5)] scanline"
               >
+                {/* Full-card button so the card opens on click and on Enter */}
+                <button
+                  type="button"
+                  aria-label={`Open details for ${project.title}`}
+                  onClick={() => handleCardClick(project)}
+                  className="absolute inset-0 z-10 cursor-pointer rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                />
                 {/* Moving glare, moved with transform only */}
                 <div
                   aria-hidden="true"
@@ -218,12 +167,14 @@ export function Work() {
                   <img
                     src={project.image}
                     alt={project.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
                 </div>
 
-                <div className="absolute left-3 right-3 top-3 flex items-center justify-between">
+                <div className="pointer-events-none absolute left-3 right-3 top-3 z-10 flex items-center justify-between">
                   <span className="rounded border border-cyan-500/40 bg-slate-900/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-300 backdrop-blur">
                     {project.category}
                   </span>
@@ -263,7 +214,7 @@ export function Work() {
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           onMouseEnter={() => soundEngine.playHover()}
-                          className="group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-md border border-primary/60 bg-primary/10 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_0_25px_rgba(255,62,62,0.55)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                          className="group/btn relative z-30 inline-flex items-center justify-center gap-2 overflow-hidden rounded-md border border-primary/60 bg-primary/10 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_0_25px_rgba(255,62,62,0.55)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                           <span className="relative z-10">Visit Site</span>
                           <ExternalLink

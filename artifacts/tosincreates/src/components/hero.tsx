@@ -9,6 +9,18 @@ export function Hero() {
       
       {/* Background visual anchor */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] aura-glow rounded-full z-[-1]" />
+
+      {/* Gold rings that turn slowly behind the title */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 z-0 grid h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 place-items-center md:h-[760px] md:w-[760px]"
+      >
+        <div className="hero-ring absolute inset-0" />
+        <div
+          className="hero-ring absolute inset-[18%]"
+          style={{ animationDuration: '42s', animationDirection: 'reverse' }}
+        />
+      </div>
       
       <div className="container mx-auto px-6 relative z-10 text-center">
         
@@ -18,7 +30,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 font-mono text-xs font-bold tracking-widest text-primary mb-8 uppercase"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
           Agentic AI Powered
         </motion.div>
 
@@ -30,7 +42,7 @@ export function Hero() {
             className="text-5xl md:text-7xl lg:text-9xl leading-[0.85] tracking-[-0.02em] text-gradient"
           >
             ENGINEERING <br />
-            <span className="text-gradient-red">DIGITAL LUXURY</span>
+            <span className="text-metal">DIGITAL LUXURY</span>
           </motion.h1>
         </div>
 

@@ -22,9 +22,12 @@ export default function Home() {
     const outer = requestAnimationFrame(() => {
       inner = requestAnimationFrame(() => setShown(true));
     });
+    // A hidden tab runs no animation frames, so never leave the page invisible.
+    const fallback = setTimeout(() => setShown(true), 120);
     return () => {
       cancelAnimationFrame(outer);
       if (inner) cancelAnimationFrame(inner);
+      clearTimeout(fallback);
     };
   }, [ready]);
 

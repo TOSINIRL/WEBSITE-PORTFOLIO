@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -20,6 +19,11 @@
   --color-cyan-950: #3a0c0c;
   --color-indigo-400: #ff5a3c;
   --color-indigo-500: #ff3e3e;
+
+  /* Gold accent for the hero ring and small highlights */
+  --color-gold-300: #ffe9a8;
+  --color-gold-400: #f0c04a;
+  --color-gold-500: #c99a2e;
 }
 
 @theme inline {
@@ -530,6 +534,57 @@
 
   .marquee-content {
     animation: none !important;
+  }
+}
+
+/* GOLD ACCENTS AND THE ROTATING HERO RING (transform and opacity only) */
+.text-metal {
+  background: linear-gradient(180deg, #ffffff 0%, #f0c04a 58%, #8f6b1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(240, 192, 74, 0.3);
+  box-shadow: 0 0 70px rgba(240, 192, 74, 0.1), inset 0 0 80px rgba(255, 62, 62, 0.1);
+  pointer-events: none;
+  animation: ring-spin 28s linear infinite;
+  will-change: transform;
+}
+
+.hero-ring::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: inherit;
+  border: 1px dashed rgba(255, 62, 62, 0.28);
+}
+
+.hero-ring::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: #f0c04a;
+  box-shadow: 0 0 16px #f0c04a;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring {
+    animation: none;
   }
 }
 
