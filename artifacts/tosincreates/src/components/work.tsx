@@ -150,7 +150,7 @@ export function Work() {
                 transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 data-card
                 onMouseEnter={() => soundEngine.playHover()}
-                className="group relative aspect-[5/4] overflow-hidden rounded-xl border border-white/10 bg-steel-950/90 shadow-[0_20px_70px_rgba(0,0,0,0.5)] scanline"
+                className="group relative mx-auto w-full max-w-[320px] aspect-[4/5] overflow-hidden rounded-xl border border-white/10 bg-steel-950/90 shadow-[0_20px_70px_rgba(0,0,0,0.5)] scanline"
               >
                 {/* Full-card button so the card opens on click and on Enter */}
                 <button
@@ -164,14 +164,14 @@ export function Work() {
                   aria-hidden="true"
                   className="tilt-glare pointer-events-none absolute inset-[-35%] z-20"
                 />
-                {/* Portrait project cover */}
+                {/* Project cover fills the card */}
                 <div className="absolute inset-0 overflow-hidden bg-steel-900">
                   <img
                     src={project.image}
                     alt={project.title}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/20 to-transparent" />
                 </div>
@@ -198,7 +198,8 @@ export function Work() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+                  {/* Same layout on every card: tags in one row, the button on its own row below */}
+                  <div className="flex flex-col items-stretch gap-2.5 border-t border-white/10 pt-3">
                     <div className="flex flex-wrap gap-1.5">
                       {project.tags.slice(0, 3).map((tag) => (
                         <span
@@ -216,7 +217,7 @@ export function Work() {
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           onMouseEnter={() => soundEngine.playHover()}
-                          className="group/btn relative z-30 inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-md border border-primary/60 bg-primary/10 px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_0_25px_rgba(255,62,62,0.55)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                          className="group/btn relative z-30 inline-flex w-full items-center justify-center gap-1.5 overflow-hidden rounded-md border border-primary/60 bg-primary/10 px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_0_25px_rgba(255,62,62,0.55)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                           <span className="relative z-10">Visit Site</span>
                           <ExternalLink

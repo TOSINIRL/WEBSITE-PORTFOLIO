@@ -54,13 +54,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </button>
 
             {/* Header Image */}
-            <div className="relative h-36 sm:h-44 w-full overflow-hidden rounded-t-2xl">
+            <div className="relative h-36 sm:h-44 w-full overflow-hidden rounded-t-2xl bg-steel-950">
               <img
                 src={project.image}
                 alt={project.title}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/50 to-transparent" />
               
