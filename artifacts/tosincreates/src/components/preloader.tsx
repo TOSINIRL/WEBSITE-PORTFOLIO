@@ -5,44 +5,24 @@ interface Props {
   onComplete: () => void;
 }
 
-const SPLASH_KEY = 'tos-splash-shown';
-
-// The splash is a first impression, not a toll gate. Returning visitors in the
-// same tab skip it.
-const shouldShowSplash = () => {
-  try {
-    return sessionStorage.getItem(SPLASH_KEY) !== '1';
-  } catch {
-    return true;
-  }
-};
-
 export function Preloader({ onComplete }: Props) {
   const [pct, setPct] = useState(0);
-  const [visible, setVisible] = useState(shouldShowSplash);
+  const [visible, setVisible] = useState(true);
   const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
   }, [onComplete]);
 
-  // Remember the splash for this tab, and finish at once when it is skipped.
+  // Finish at once when the screen is not shown.
   useEffect(() => {
-    if (!visible) {
-      onCompleteRef.current();
-      return;
-    }
-    try {
-      sessionStorage.setItem(SPLASH_KEY, '1');
-    } catch {
-      // Private mode can block storage; the splash then shows every time.
-    }
+    if (!visible) onCompleteRef.current();
   }, [visible]);
 
-  // One short rise from 0 to 100. No canvas, no particles.
+  // One rise from 0 to 100. It shows on every page load, refresh included.
   useEffect(() => {
     if (!visible) return;
-    const DURATION = 950;
+    const DURATION = 2400;
     const START_DELAY = 60;
     let rafId = 0;
     let startTs = 0;
