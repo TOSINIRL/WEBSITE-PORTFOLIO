@@ -53,12 +53,20 @@ const CONTACT: SlipDef[] = [
   },
 ];
 
-const TAGS: SlipDef[] = ['UI', 'UX', 'Figma', 'Claude', 'React', 'Motion', '2026'].map((word) => ({
+// Skill slips name the languages, the tools and the design work this site is made with.
+const TAGS: SlipDef[] = [
+  { word: 'UI', detail: 'The layout, the colour and the type on this site.' },
+  { word: 'UX', detail: 'The click path from the hero to a live project.' },
+  { word: 'React', detail: 'This page is built with React.' },
+  { word: 'TypeScript', detail: 'Every component on this site is typed with TypeScript.' },
+  { word: 'Tailwind', detail: 'The spacing, colour and type scale come from Tailwind CSS.' },
+  { word: 'Motion', detail: 'The gun kick and the slip drop use Framer Motion and plain CSS.' },
+].map(({ word, detail }) => ({
   kind: `tag-${word.toLowerCase()}`,
   size: 'tag' as SlipSize,
   word,
-  kicker: 'TOOL',
-  detail: `${word} is part of the stack.`,
+  kicker: 'SKILL',
+  detail,
 }));
 
 const ALL = [...PROJECTS, ...ABOUT, ...PROCESS, ...CONTACT, ...TAGS];
@@ -220,8 +228,8 @@ export function GunStage() {
       const el = document.createElement('div');
       el.className = `gun-slip gun-slip--${def.size}`;
       const compact = def.word.replace(/\s/g, '').length;
-      if (def.size === 'big' && compact > 9) el.classList.add('is-long');
-      if (def.size === 'big' && compact > 14) el.classList.add('is-xlong');
+      if (compact > 9) el.classList.add('is-long');
+      if (compact > 14) el.classList.add('is-xlong');
       el.style.background = color;
       el.style.color = LIGHT_PAPER.has(color) ? '#111118' : '#ffffff';
       el.style.width = `${FLY_W[def.size]}px`;

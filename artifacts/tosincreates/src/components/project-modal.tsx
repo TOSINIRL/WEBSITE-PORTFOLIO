@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Github, Sparkles, CheckCircle2 } from 'lucide-react';
+import { X, ExternalLink, Sparkles } from 'lucide-react';
 import type { Project } from './work';
 
 interface ProjectModalProps {
@@ -54,7 +54,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </button>
 
             {/* Header Image */}
-            <div className="relative h-64 sm:h-80 w-full overflow-hidden rounded-t-2xl">
+            <div className="relative h-36 sm:h-44 w-full overflow-hidden rounded-t-2xl">
               <img
                 src={project.image}
                 alt={project.title}
@@ -77,14 +77,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             {/* Body */}
-            <div className="p-6 sm:p-8 space-y-8">
+            <div className="p-5 sm:p-7 space-y-5">
               {/* Subtitle */}
-              <p className="text-lg font-sans font-medium text-gold-300">
+              <p className="text-base font-sans font-medium text-gold-300">
                 {project.subtitle || project.description}
               </p>
 
               {/* Detailed Overview */}
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <h3 className="text-xs font-mono uppercase tracking-widest text-steel-400 flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-gold-400" />
                   System Overview
@@ -92,36 +92,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <p className="text-steel-300 leading-relaxed font-sans text-sm sm:text-base">
                   {project.detailedOverview || project.description}
                 </p>
-              </div>
-
-              {/* Stats Grid */}
-              {project.stats && Object.keys(project.stats).length > 0 && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-steel-900/60 border border-white/5 font-mono">
-                  {Object.entries(project.stats).map(([key, val]) => (
-                    <div key={key} className="space-y-1">
-                      <div className="text-xs text-steel-400 uppercase tracking-wider">{key}</div>
-                      <div className="text-lg font-bold text-gold-400">{val}</div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Tech Stack Badges */}
-              <div className="space-y-3">
-                <h3 className="text-xs font-mono uppercase tracking-widest text-steel-400">
-                  Tech Stack & Architecture
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1.5 rounded-lg bg-steel-900 border border-white/10 text-xs font-mono text-steel-300 flex items-center gap-1.5"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-gold-400" />
-                      {tag}
-                    </span>
-                  ))}
-                </div>
               </div>
 
               {/* Action Buttons */}
@@ -135,17 +105,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   >
                     <span>Launch Live System</span>
                     <ExternalLink className="w-4 h-4" />
-                  </a>
-                )}
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-steel-900 hover:bg-steel-800 border border-white/10 hover:border-gold-400/50 text-white font-mono text-sm uppercase tracking-wider transition-colors"
-                  >
-                    <Github className="w-4 h-4" />
-                    <span>View Repository</span>
                   </a>
                 )}
               </div>
